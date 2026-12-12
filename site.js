@@ -5,7 +5,7 @@ const VERTEX_CONFIG={
   tiktok:{url:'https://tiktok.com/@lithoraagency0',label:'@lithoraagency0'},
   holidayOffer:{
     active:true,          // set to false to hide the offer everywhere on the site
-    endDate:''            // optional, e.g. '2027-01-06'. After this date the offer hides itself.
+    endDate:'2027-01-31'            // optional, e.g. '2027-01-06'. After this date the offer hides itself.
   }
 };
 /* ============================================================ */
@@ -29,6 +29,11 @@ const menu=document.getElementById('menu'),links=document.getElementById('links'
 if(menu){menu.addEventListener('click',()=>{const o=links.classList.toggle('open');menu.setAttribute('aria-expanded',o);menu.setAttribute('aria-label',o?'Close menu':'Open menu')});
 links.addEventListener('click',e=>{if(e.target.closest('a')){links.classList.remove('open');menu.setAttribute('aria-expanded','false')}});}
 
+/* dropdown menus: click/tap and keyboard */
+document.querySelectorAll('.dd>button').forEach(b=>{b.addEventListener('click',e=>{const li=b.parentElement;const o=!li.classList.contains('open');document.querySelectorAll('.dd.open').forEach(x=>{if(x!==li){x.classList.remove('open');x.firstElementChild.setAttribute('aria-expanded','false')}});li.classList.toggle('open',o);b.setAttribute('aria-expanded',o)})});
+document.addEventListener('click',e=>{if(!e.target.closest('.dd'))document.querySelectorAll('.dd.open').forEach(x=>{x.classList.remove('open');x.firstElementChild.setAttribute('aria-expanded','false')})});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.dd.open').forEach(x=>{x.classList.remove('open');x.firstElementChild.setAttribute('aria-expanded','false');x.firstElementChild.focus()})});
+
 /* testimonial slider */
 const tg=document.getElementById('tgrid');
 if(tg){
@@ -46,6 +51,18 @@ if(tg){
   const ro=new ResizeObserver(sync);ro.observe(tg);mk();
 }
 
+/* client reviews: filter + slider */
+document.querySelectorAll('.reviews').forEach(sec=>{
+  const g=sec.querySelector('.rgrid'),cards=[...g.children],p=sec.querySelector('[id$="Prev"]'),n=sec.querySelector('[id$="Next"]');
+  const step=()=>{const c=cards.find(x=>!x.hidden);return c?c.getBoundingClientRect().width+20:300};
+  const sync=()=>{p.disabled=g.scrollLeft<8;n.disabled=g.scrollLeft+g.clientWidth>=g.scrollWidth-8};
+  p.addEventListener('click',()=>g.scrollBy({left:-step(),behavior:'smooth'}));n.addEventListener('click',()=>g.scrollBy({left:step(),behavior:'smooth'}));
+  g.addEventListener('scroll',()=>{clearTimeout(g._t);g._t=setTimeout(sync,60)});
+  g.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();n.click()}if(e.key==='ArrowLeft'){e.preventDefault();p.click()}});
+  sec.querySelectorAll('[data-rf]').forEach(b=>b.addEventListener('click',()=>{sec.querySelectorAll('[data-rf]').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.rf;cards.forEach(c=>c.hidden=!(f==='all'||c.dataset.t.split(' ').includes(f)));g.scrollLeft=0;sync()}));
+  const ro=new ResizeObserver(sync);ro.observe(g);sync();
+});
+
 /* lightbox */
 const lb=document.getElementById('lb');
 if(lb){
@@ -56,15 +73,20 @@ if(lb){
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('open'))close()});
 }
 
-/* project brief -> WhatsApp */
-const bf=document.getElementById('brief');
-if(bf){
-  const bs=document.getElementById('bSend');
-  const upd=()=>{const v=id=>document.getElementById(id).value.trim();const n=v('bName');
-    let t='Hi Vertex Agency'+(n?', my name is '+n:'')+'.\nBusiness type: '+v('bType')+'\nMain goal: '+v('bGoal');
-    if(v('bMsg'))t+='\n\n'+v('bMsg');bs.href=WA+'?text='+encodeURIComponent(t)};
+/* project brief forms -> WhatsApp */
+document.querySelectorAll('form.brief').forEach(bf=>{
+  const q=k=>bf.querySelector('[data-f="'+k+'"]');const bs=q('send');
+  const upd=()=>{const v=k=>q(k).value.trim();const n=v('name');
+    let t='Hi Vertex Agency'+(n?', my name is '+n:'')+'.\nBusiness type: '+v('type')+'\nMain goal: '+v('goal');
+    if(v('msg'))t+='\n\n'+v('msg');bs.href=WA+'?text='+encodeURIComponent(t)};
   bf.addEventListener('input',upd);bf.addEventListener('change',upd);bf.addEventListener('submit',e=>e.preventDefault());upd();
-}
+});
+
+/* free store review -> WhatsApp */
+const fbu=document.getElementById('fbUrl');
+document.querySelectorAll('#fbForm').forEach(f=>{const u=f.querySelector('input'),s=f.querySelector('a');
+  const upd=()=>{s.href=WA+'?text='+encodeURIComponent("Hi Vertex Agency, I'd like my free store video review. My store link is: "+u.value.trim())};
+  u.addEventListener('input',upd);f.addEventListener('submit',e=>{e.preventDefault();s.click()});upd()});
 
 /* hero grid lines */
 const g=document.getElementById('hgrid');
@@ -72,3 +94,72 @@ if(g){let s='';for(let x=0;x<=520;x+=52)s+='<line x1="'+x+'" y1="0" x2="'+x+'" y
 
 document.querySelectorAll('[data-year]').forEach(e=>e.textContent=today.getFullYear());
 }
+/* checklist counter */
+(function(){const b=document.querySelectorAll('[data-ck]');if(!b.length)return;const c=document.getElementById('ckCount'),f=document.getElementById('ckFill');const u=()=>{const n=[...b].filter(x=>x.checked).length;c.textContent=n;f.style.width=(n/b.length*100)+'%'};b.forEach(x=>x.addEventListener('change',u));u()})();
+/* sign-up forms + pop-up */
+(function(){
+const setPlan=(sel,pl)=>{if(!sel)return;if(!pl){return}const o=[...sel.options].find(o=>o.value.toLowerCase().startsWith(pl.toLowerCase()+' '));if(o)sel.value=o.value};
+document.querySelectorAll('form.suform').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();
+const fd=new FormData(f),L=['Hi Vertex Agency, I would like to sign up as a client.',''];
+for(const [k,v] of fd.entries()){if(k==='Business name')L.push('','*My business*');if(k==='Plan')L.push('','*My plan*');if(k==='Full name')L.push('*About me*');
+ if(k==='Agreed to terms'){L.push('','I agree to your Terms and Conditions and Privacy Policy.');continue}
+ const t=String(v).trim();if(t)L.push((k==='email'?'Email':k)+': '+t)}
+const url='https://wa.me/'+VERTEX_CONFIG.whatsapp+'?text='+encodeURIComponent(L.join('\n'));
+const w=window.open(url,'_blank');if(w){try{w.opener=null}catch(_){}}else{location.href=url}
+const d=f.querySelector('.sudone');if(d){d.hidden=false;const a=d.querySelector('.sulink');if(a)a.href=url}
+}));
+const pf=document.getElementById('suForm');if(pf)setPlan(document.getElementById('suPlan'),new URLSearchParams(location.search).get('plan'));
+const m=document.getElementById('suModal');if(!m)return;
+const box=m.querySelector('.sumbox');let last=null;
+const open=(pl)=>{last=document.activeElement;const sel=document.getElementById('mPlan');if(pl)setPlan(sel,pl);m.hidden=false;document.documentElement.classList.add('sulock');requestAnimationFrame(()=>m.classList.add('on'));setTimeout(()=>{const f=m.querySelector('input:not([type=hidden]):not(.hp)');f&&f.focus({preventScroll:true})},60)};
+const close=()=>{m.classList.remove('on');document.documentElement.classList.remove('sulock');setTimeout(()=>{m.hidden=true},200);last&&last.focus&&last.focus()};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="get-started.html"]');if(!a||e.metaKey||e.ctrlKey)return;e.preventDefault();const u=new URL(a.getAttribute('href'),location.href);
+const menu=document.getElementById('links');if(menu&&menu.classList.contains('open')){const mb=document.getElementById('menu');mb&&mb.click()}
+open(u.searchParams.get('plan'))});
+document.getElementById('suClose').addEventListener('click',close);
+m.addEventListener('click',e=>{if(e.target===m)close()});
+document.addEventListener('keydown',e=>{if(m.hidden)return;if(e.key==='Escape')close();if(e.key==='Tab'){const f=[...box.querySelectorAll('a[href],button:not([disabled]),input:not([type=hidden]):not(.hp),select,textarea')].filter(x=>x.offsetParent!==null);if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+if(location.hash==='#signup')open();
+})();
+/* holiday offer pop-up + corner teaser */
+(function(){
+const p=document.getElementById('ofPop');if(!p)return;
+const H=VERTEX_CONFIG.holidayOffer;if(!H.active||!H.endDate)return;
+const end=new Date(H.endDate+'T23:59:59');if(new Date()>end)return;
+const get=k=>{try{return localStorage.getItem(k)}catch(_){return null}},set=(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}};
+const box=p.querySelector('.ofbox'),tz=document.getElementById('ofTease');let open=false,last=null,tick=null,auto=false;
+const left=()=>{let t=Math.max(0,end-new Date());const d=Math.floor(t/864e5);t-=d*864e5;const h=Math.floor(t/36e5);t-=h*36e5;const m=Math.floor(t/6e4);const s=Math.floor((t-m*6e4)/1e3);return{d,h,m,s}};
+const pad=n=>String(n).padStart(2,'0');
+const upd=()=>{const L=left();document.getElementById('ofD').textContent=L.d;document.getElementById('ofH').textContent=pad(L.h);document.getElementById('ofM').textContent=pad(L.m);document.getElementById('ofS').textContent=pad(L.s);
+ const tl=document.getElementById('ofTLeft');if(tl)tl.textContent=L.d>0?(L.d+(L.d===1?' day':' days')+' left'):(pad(L.h)+':'+pad(L.m)+':'+pad(L.s)+' left')};
+const sget=k=>{try{return sessionStorage.getItem(k)}catch(_){return null}},sset=(k,v)=>{try{sessionStorage.setItem(k,v)}catch(_){}};
+const showTease=()=>{if(!tz||sget('vxTeaseOff'))return;upd();tz.hidden=false;requestAnimationFrame(()=>tz.classList.add('on'));if(!tick)tick=setInterval(upd,1000)};
+const hideTease=()=>{if(!tz)return;tz.classList.remove('on');setTimeout(()=>{tz.hidden=true},250)};
+const show=()=>{if(open)return;const su=document.getElementById('suModal');if(su&&!su.hidden){timer=setTimeout(show,4000);return}
+ open=true;stopWatch();last=document.activeElement;hideTease();upd();if(!tick)tick=setInterval(upd,1000);
+ p.hidden=false;document.documentElement.classList.add('sulock');requestAnimationFrame(()=>p.classList.add('on'));
+ set('vxOfferSeen',String(Date.now()));setTimeout(()=>box.focus({preventScroll:true}),60)};
+const hide=(claimed)=>{open=false;p.classList.remove('on');document.documentElement.classList.remove('sulock');setTimeout(()=>{p.hidden=true},200);last&&last.focus&&last.focus();
+ if(claimed===true){set('vxOfferState','claimed');hideTease()}else{if(get('vxOfferState')!=='claimed')set('vxOfferState','dismissed');setTimeout(showTease,350)}};
+let timer=null;const y0=window.scrollY||0;const onScroll=e=>{if(timer)return;if(e&&e.type==='scroll'&&Math.abs((window.scrollY||0)-y0)<40)return;timer=setTimeout(show,7000)};
+const stopWatch=()=>{window.removeEventListener('scroll',onScroll);window.removeEventListener('wheel',onScroll);window.removeEventListener('touchmove',onScroll);clearTimeout(timer)};
+const state=get('vxOfferState'),seen=get('vxOfferSeen');
+// first visit: pop up 7 seconds after the visitor starts scrolling. Once seen, it only opens again from the corner teaser.
+if(state==='claimed'){}else if(seen||state==='dismissed'){showTease()}else{window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('wheel',onScroll,{passive:true});window.addEventListener('touchmove',onScroll,{passive:true})}
+document.getElementById('ofClose').addEventListener('click',()=>hide());
+document.getElementById('ofNo').addEventListener('click',()=>hide());
+p.addEventListener('click',e=>{if(e.target===p)hide()});
+document.addEventListener('keydown',e=>{if(!p.hidden&&e.key==='Escape')hide()});
+if(tz){document.getElementById('ofTOpen').addEventListener('click',show);document.getElementById('ofTX').addEventListener('click',()=>{sset('vxTeaseOff','1');hideTease()})}
+document.getElementById('ofForm').addEventListener('submit',e=>{e.preventDefault();const fd=new FormData(e.target);
+const L=['Hi Vertex Agency, I would like to claim the 30% holiday discount (ends 31 January 2027).',''];
+for(const [k,v] of fd.entries()){const t=String(v).trim();if(t)L.push(k+': '+t)}
+const url='https://wa.me/'+VERTEX_CONFIG.whatsapp+'?text='+encodeURIComponent(L.join('\n'));
+const w=window.open(url,'_blank');if(w){try{w.opener=null}catch(_){}}else{location.href=url}hide(true)});
+})();
+/* client videos: sound on every play, a fresh start on replay, and only one playing at a time */
+(function(){const vs=[...document.querySelectorAll('.vfvid video')];if(!vs.length)return;
+vs.forEach(v=>{v.muted=false;v.volume=1;
+ v.addEventListener('play',()=>{v.muted=false;if(v.volume===0)v.volume=1;vs.forEach(o=>{if(o!==v&&!o.paused)o.pause()})});
+ v.addEventListener('ended',()=>{const t=v.getAttribute('src');v.removeAttribute('src');v.load();v.setAttribute('src',t);v.load()});
+});})();
