@@ -172,3 +172,12 @@ row.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});
 // start on the most popular plan on phones
 if(matchMedia('(max-width:760px)').matches){const pop=row.querySelector('.plan.pop');if(pop)row.scrollLeft=pop.offsetLeft-(row.clientWidth-pop.offsetWidth)/2}
 upd()})})();
+/* horizontal sliders: arrows + dots */
+(function(){document.querySelectorAll('.hs').forEach(row=>{const nav=row.nextElementSibling;if(!nav||!nav.classList.contains('hsnav'))return;
+const items=[...row.children],dots=nav.querySelector('.hsdots'),pv=nav.querySelector('.prev'),nx=nav.querySelector('.next');
+dots.innerHTML=items.map(()=>'<i></i>').join('');const ds=[...dots.children];
+const step=()=>Math.max(items[0].offsetWidth+parseFloat(getComputedStyle(row).columnGap||18),row.clientWidth*0.8);
+const upd=()=>{const max=row.scrollWidth-row.clientWidth-2;let cur=0,bd=1e9;const rl=row.getBoundingClientRect().left+parseFloat(getComputedStyle(row).paddingLeft||0);items.forEach((c,i)=>{const d=Math.abs(c.getBoundingClientRect().left-rl);if(d<bd){bd=d;cur=i}});if(row.scrollLeft>=max)cur=items.length-1;
+ ds.forEach((d,i)=>d.classList.toggle('on',i===cur));pv.disabled=row.scrollLeft<=2;nx.disabled=row.scrollLeft>=max;nav.style.display=row.scrollWidth<=row.clientWidth+4?'none':''};
+pv.addEventListener('click',()=>row.scrollBy({left:-step(),behavior:'smooth'}));nx.addEventListener('click',()=>row.scrollBy({left:step(),behavior:'smooth'}));
+row.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});addEventListener('resize',upd);upd()})})();
