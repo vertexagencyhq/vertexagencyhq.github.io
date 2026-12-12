@@ -164,3 +164,11 @@ vs.forEach(v=>{v.muted=false;v.volume=1;
  v.addEventListener('play',()=>{v.muted=false;if(v.volume===0)v.volume=1;vs.forEach(o=>{if(o!==v&&!o.paused)o.pause()})});
  v.addEventListener('ended',()=>{const t=v.getAttribute('src');v.removeAttribute('src');v.load();v.setAttribute('src',t);v.load()});
 });})();
+/* plan slider dots (phones) */
+(function(){document.querySelectorAll('.plans').forEach(row=>{const sw=row.nextElementSibling;if(!sw||!sw.classList.contains('pswipe'))return;const dots=sw.querySelector('.pdots'),cards=[...row.querySelectorAll('.plan')];
+dots.innerHTML=cards.map(()=>'<i></i>').join('');const ds=[...dots.children];
+const upd=()=>{const mid=row.scrollLeft+row.clientWidth/2;let best=0,bd=1e9;cards.forEach((c,i)=>{const d=Math.abs(c.offsetLeft+c.offsetWidth/2-mid);if(d<bd){bd=d;best=i}});ds.forEach((d,i)=>d.classList.toggle('on',i===best));const h=sw.querySelector('.phint');if(h)h.style.visibility=best===cards.length-1?'hidden':'visible'};
+row.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});
+// start on the most popular plan on phones
+if(matchMedia('(max-width:760px)').matches){const pop=row.querySelector('.plan.pop');if(pop)row.scrollLeft=pop.offsetLeft-(row.clientWidth-pop.offsetWidth)/2}
+upd()})})();

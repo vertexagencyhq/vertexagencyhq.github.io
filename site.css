@@ -643,3 +643,15 @@ button.media:hover img{transform:scale(1.02)}
 a.media.rcimg{text-decoration:none}
 @media(max-width:900px){.rcards2 .rc2:last-child:nth-child(odd){grid-column:1/-1}}
 @media(max-width:520px){.rc2 .k{flex-direction:column;gap:2px}.rc2 .k span{font-size:12.5px}}
+/* plans slide sideways on phones */
+.pswipe{display:none}
+@media(max-width:760px){
+ .plans,.plans.pv{display:flex;grid-template-columns:none;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-inline:calc(-1*clamp(18px,5vw,32px));padding:18px clamp(18px,5vw,32px) 12px;scroll-padding-inline:clamp(18px,5vw,32px)}
+ .plans::-webkit-scrollbar{display:none}
+ .plans .plan{flex:0 0 84%;scroll-snap-align:center;transform:none!important}
+ .pswipe{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:10px}
+ .pdots{display:flex;gap:7px}
+ .pdots i{width:8px;height:8px;border-radius:99px;background:#d9d2bf;transition:width .25s,background .25s}
+ .pdots i.on{width:22px;background:#e0a91a}
+ .phint{font-size:13px;color:var(--mute);font-weight:600}
+}
