@@ -621,3 +621,6 @@ button.media:hover img{transform:scale(1.02)}
 @media(max-width:760px){.vfq{text-align:left;margin-left:auto;margin-right:auto}}
 .vfvid .pill .sm{display:none}
 @media(max-width:760px){.vfvid .pill .hm{display:none}.vfvid .pill .sm{display:inline}}
+.plans.pv{max-width:1080px;margin-left:auto;margin-right:auto;grid-template-columns:repeat(3,minmax(0,1fr))}
+.pvmore{margin-top:28px}
+@media(max-width:900px){.plans.pv{grid-template-columns:minmax(0,1fr)}}

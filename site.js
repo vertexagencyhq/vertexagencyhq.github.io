@@ -150,6 +150,7 @@ document.getElementById('ofClose').addEventListener('click',()=>hide());
 document.getElementById('ofNo').addEventListener('click',()=>hide());
 p.addEventListener('click',e=>{if(e.target===p)hide()});
 document.addEventListener('keydown',e=>{if(!p.hidden&&e.key==='Escape')hide()});
+document.querySelectorAll('[data-offer-open]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();show()}));
 if(tz){document.getElementById('ofTOpen').addEventListener('click',show);document.getElementById('ofTX').addEventListener('click',()=>{sset('vxTeaseOff','1');hideTease()})}
 document.getElementById('ofForm').addEventListener('submit',e=>{e.preventDefault();const fd=new FormData(e.target);
 const L=['Hi Vertex Agency, I would like to claim the 30% holiday discount (ends 31 January 2027).',''];
