@@ -845,3 +845,18 @@ a.media.rcimg{text-decoration:none}
 .tnote{margin:22px 0 0;padding:18px 20px;border-left:3px solid #e0a91a;background:var(--bg2);border-radius:0 14px 14px 0}
 .tnote p{font:500 16px/1.55 Sora,sans-serif;color:var(--ink)}
 .tnote cite{display:block;margin-top:10px;font-style:normal;font-weight:700;font-size:13.5px;color:#946800}
+/* Fiverr first-message pop-up */
+.fvpop{position:fixed;inset:0;z-index:102;display:grid;place-items:center;padding:20px;background:rgba(10,10,10,.62);backdrop-filter:blur(4px);opacity:0;transition:opacity .2s}
+.fvpop.on{opacity:1}.fvpop[hidden]{display:none}
+.fvbox{position:relative;width:min(500px,100%);max-height:calc(100dvh - 40px);overflow-y:auto;background:#fff;border-radius:22px;padding:28px 26px 22px;box-shadow:0 40px 90px -30px rgba(0,0,0,.6);outline:0}
+.fvbox .sumx{position:absolute;top:12px;right:12px;margin:0;float:none}
+.fvbox .fvlogo{color:#141414;font-size:24px}
+.fvbox h2{font-size:22px;margin:10px 0 8px}
+.fvbox>p{color:var(--mute);font-size:14.5px}
+.fvlab{display:block;margin:16px 0 6px;font-size:13px;font-weight:700;color:#3d3a33}
+.fvbox textarea{width:100%;font:15px/1.5 Inter,sans-serif;color:var(--ink);background:#faf8f3;border:1px solid var(--line);border-radius:12px;padding:12px 14px;resize:vertical}
+.fvbox textarea:focus{outline:2px solid #1dbf73;outline-offset:1px;border-color:transparent;background:#fff}
+.fvcopy{width:100%;margin-top:14px;justify-content:center;border:0;cursor:pointer;min-height:52px}
+.fvdone{margin-top:10px;padding:10px 12px;border-radius:12px;background:#e9fbf0;border:1px solid #c5efd5;color:#14532d;font-size:14px}
+.fvskip{display:block;text-align:center;margin-top:12px;font-size:13.5px;color:var(--mute);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:600px){.fvpop{padding:0;place-items:end center}.fvbox{border-radius:22px 22px 0 0}}

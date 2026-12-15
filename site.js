@@ -238,3 +238,12 @@ s2.addEventListener('submit',async e=>{e.preventDefault();const fd=new FormData(
  show(s3)});
 $('aAgain').addEventListener('click',()=>{s1.reset();s2.reset();show(s1);$('aUrl').focus({preventScroll:true})});
 })();
+/* Fiverr links: hand visitors a ready first message (Fiverr can't be pre-filled) */
+(function(){const p=document.getElementById('fvPop');if(!p)return;const url='https://www.fiverr.com/s/r3EZVlx',ta=document.getElementById('fvMsg'),done=document.getElementById('fvDone');let last=null;
+const open=()=>{last=document.activeElement;done.hidden=true;p.hidden=false;document.documentElement.classList.add('sulock');requestAnimationFrame(()=>p.classList.add('on'));setTimeout(()=>{ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length)},80)};
+const close=()=>{p.classList.remove('on');document.documentElement.classList.remove('sulock');setTimeout(()=>{p.hidden=true},200);last&&last.focus&&last.focus()};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href="'+url+'"]');if(!a||a.id==='fvSkip'||e.metaKey||e.ctrlKey)return;e.preventDefault();open()});
+const copy=t=>navigator.clipboard&&window.isSecureContext?navigator.clipboard.writeText(t):new Promise((res,rej)=>{ta.select();try{document.execCommand('copy')?res():rej()}catch(x){rej(x)}});
+document.getElementById('fvCopy').addEventListener('click',()=>{const w=window.open(url,'_blank');if(w){try{w.opener=null}catch(_){}}copy(ta.value).then(()=>{done.hidden=false}).catch(()=>{ta.select();done.hidden=false;done.innerHTML='Select the message above and copy it, then paste it on Fiverr.'});if(!w)location.href=url});
+document.getElementById('fvClose').addEventListener('click',close);p.addEventListener('click',e=>{if(e.target===p)close()});document.addEventListener('keydown',e=>{if(!p.hidden&&e.key==='Escape')close()});
+document.getElementById('fvSkip').addEventListener('click',()=>setTimeout(close,300))})();
