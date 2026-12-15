@@ -826,3 +826,6 @@ a.media.rcimg{text-decoration:none}
 .pms li:has(.pmlink):hover{border-color:#e0a91a}
 .fvsoc{font:800 17px/1 Inter,Arial,sans-serif;color:#fff;letter-spacing:-.04em;display:grid;place-items:center}
 @media(max-width:600px){.fvbadge{border-radius:18px;padding:12px}.fvgo{width:100%;justify-content:center}}
+.mcard .mfv{display:inline-block;margin-top:10px;padding:5px 10px;border-radius:99px;background:#141414;color:#fcdd5e;font:700 12px/1 Inter,sans-serif;text-decoration:none}
+.mcard .mfv:hover{background:#2a2414}
+@media(max-width:600px){.fvbadge>span:nth-child(3){flex-basis:100%;text-align:center}}
