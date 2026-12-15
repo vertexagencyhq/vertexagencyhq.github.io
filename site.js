@@ -247,3 +247,26 @@ const copy=t=>navigator.clipboard&&window.isSecureContext?navigator.clipboard.wr
 document.getElementById('fvCopy').addEventListener('click',()=>{const w=window.open(url,'_blank');if(w){try{w.opener=null}catch(_){}}copy(ta.value).then(()=>{done.hidden=false}).catch(()=>{ta.select();done.hidden=false;done.innerHTML='Select the message above and copy it, then paste it on Fiverr.'});if(!w)location.href=url});
 document.getElementById('fvClose').addEventListener('click',close);p.addEventListener('click',e=>{if(e.target===p)close()});document.addEventListener('keydown',e=>{if(!p.hidden&&e.key==='Escape')close()});
 document.getElementById('fvSkip').addEventListener('click',()=>setTimeout(close,300))})();
+/* gentle reminders for visitors who haven't contacted us yet */
+(function(){const get=k=>{try{return localStorage.getItem(k)}catch(_){return null}},set=(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}},sget=k=>{try{return sessionStorage.getItem(k)}catch(_){return null}},sset=(k,v)=>{try{sessionStorage.setItem(k,v)}catch(_){}};
+const acted=()=>get('vxActed')==='1',markActed=()=>set('vxActed','1');
+// anything that reaches us counts as taking action
+document.addEventListener('click',e=>{const a=e.target.closest('a[href*="wa.me/"],a[href*="calendly.com"],#fvCopy,a[href^="mailto:"]');if(a)markActed()},true);
+document.addEventListener('submit',e=>{if(e.target.matches('form.suform,#ofForm,#fbForm,form.brief'))markActed()},true);
+// 1) tab reminder: while they're on another tab, the tab title changes every 5 seconds
+const T0=document.title,msgs=['👋 Still there? We reply within 2 hours','🎁 Your free store audit is waiting','💬 Message Vertex on WhatsApp'];let iv=null,i=0;
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&!acted()){i=0;iv=setInterval(()=>{document.title=(i%2===0)?msgs[(i/2)%msgs.length]:T0;i++},5000)}else{clearInterval(iv);iv=null;document.title=T0}});
+// 2) exit intent (computers): mouse heads for the close/back button, once per visit
+const ex=document.getElementById('exitPop');
+if(ex){let shown=sget('vxExit')==='1';const busy=()=>[...document.querySelectorAll('#suModal,#ofPop,#fvPop')].some(m=>m&&!m.hidden);
+ const show=()=>{if(shown||acted()||busy())return;shown=true;sset('vxExit','1');ex.hidden=false;document.documentElement.classList.add('sulock');requestAnimationFrame(()=>ex.classList.add('on'))};
+ const hide=()=>{ex.classList.remove('on');document.documentElement.classList.remove('sulock');setTimeout(()=>{ex.hidden=true},200)};
+ setTimeout(()=>document.addEventListener('mouseout',e=>{if(!e.relatedTarget&&e.clientY<=8&&matchMedia('(hover:hover)').matches)show()}),8000);
+ ['exClose','exNo'].forEach(id=>document.getElementById(id).addEventListener('click',hide));document.getElementById('exAudit').addEventListener('click',hide);
+ ex.addEventListener('click',e=>{if(e.target===ex)hide()});document.addEventListener('keydown',e=>{if(!ex.hidden&&e.key==='Escape')hide()});
+ ex.querySelector('a[href*="wa.me"]').addEventListener('click',hide)}
+// 3) welcome-back note when they return on another day without having contacted us
+const tw=document.getElementById('wbToast');const now=Date.now(),lastV=Number(get('vxLastVisit')||0);set('vxLastVisit',String(now));
+if(tw&&lastV&&now-lastV>6*3600e3&&!acted()&&!sget('vxWB')){sset('vxWB','1');setTimeout(()=>{tw.hidden=false;requestAnimationFrame(()=>tw.classList.add('on'));setTimeout(()=>{tw.classList.remove('on');setTimeout(()=>tw.hidden=true,300)},15000)},4000)}
+if(tw)document.getElementById('wbX').addEventListener('click',()=>{tw.classList.remove('on');setTimeout(()=>tw.hidden=true,300)});
+})();
