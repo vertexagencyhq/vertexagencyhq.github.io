@@ -811,3 +811,18 @@ a.media.rcimg{text-decoration:none}
 @keyframes annmove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(max-width:600px){.ann{font-size:13.5px;padding:9px 0}.annt{animation-duration:24s}}
 @media(prefers-reduced-motion:reduce){.annt{animation-duration:90s}}
+/* Fiverr trust badge */
+.fvbadge{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;margin:20px auto 0;padding:10px 12px 10px 16px;border-radius:99px;background:rgba(255,255,255,.06);border:1px solid rgba(252,221,94,.35);color:#fff;font-size:14.5px;text-decoration:none;transition:border-color .2s,background .2s}
+.fvbadge:hover{border-color:#fcdd5e;background:rgba(255,255,255,.1)}
+.fvlogo{font:800 19px/1 Inter,Arial,sans-serif;letter-spacing:-.04em;color:#fff}.fvlogo i{font-style:normal;color:#1dbf73}
+.fvst{color:#fcdd5e;letter-spacing:1px}
+.fvbadge b{color:#fcdd5e}
+.fvgo{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:99px;background:var(--grad);color:#141006;font-weight:700;font-size:13.5px}
+.fvgo svg{width:15px;height:15px}
+.reviews .center{display:flex;flex-direction:column;align-items:center}
+.tstats .tsl{text-decoration:none;color:inherit;display:block}
+.tstats .tsl span{text-decoration:underline;text-underline-offset:3px;text-decoration-color:#e0c46a}
+.pmlink{display:flex;align-items:center;gap:14px;color:inherit;text-decoration:none;width:100%}
+.pms li:has(.pmlink):hover{border-color:#e0a91a}
+.fvsoc{font:800 17px/1 Inter,Arial,sans-serif;color:#fff;letter-spacing:-.04em;display:grid;place-items:center}
+@media(max-width:600px){.fvbadge{border-radius:18px;padding:12px}.fvgo{width:100%;justify-content:center}}
