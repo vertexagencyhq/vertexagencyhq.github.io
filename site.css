@@ -801,3 +801,13 @@ a.media.rcimg{text-decoration:none}
 .alink{margin-top:12px;background:none;border:0;padding:0;font:600 14px/1 Inter,sans-serif;color:#946800;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 @media(max-width:640px){.arow{grid-template-columns:minmax(0,1fr)}.abtn{width:100%;justify-content:center}.aq{flex-direction:column;align-items:flex-start}.aqo{width:100%}.aqo label{flex:1}.aqo span{width:100%;text-align:center}
  .ascore{flex-direction:column;text-align:center;gap:12px}.acat{grid-template-columns:86px 1fr 34px;font-size:13.5px}.alocked{min-height:420px}.aunlock .btn{width:100%;justify-content:center}}
+/* moving holiday offer bar */
+.ann{display:block;overflow:hidden;padding:10px 0;white-space:nowrap;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.annt{display:inline-flex;width:max-content;animation:annmove 32s linear infinite}
+.ann:hover .annt,.ann:focus-within .annt{animation-play-state:paused}
+.ai{display:inline-flex;align-items:center;gap:10px;padding-right:28px}
+.ai a{color:#fcdd5e}
+.ai i{font-style:normal;color:#e0a91a;font-size:12px;margin-left:18px}
+@keyframes annmove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:600px){.ann{font-size:13.5px;padding:9px 0}.annt{animation-duration:24s}}
+@media(prefers-reduced-motion:reduce){.annt{animation-duration:90s}}
