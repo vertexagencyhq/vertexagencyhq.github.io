@@ -876,3 +876,7 @@ a.media.rcimg{text-decoration:none}
 .wbtoast b{font:700 16px/1.2 Sora,sans-serif;color:#fcdd5e}.wbtoast span{font-size:14px;color:#d8d4c8}
 .wbtoast a{color:#fcdd5e;font-weight:700;font-size:14px}
 .wbx{position:absolute;top:8px;right:10px;background:none;border:0;color:#bdb8aa;font-size:20px;cursor:pointer}
+.mcard .mq{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:#fdf8e6;border:1px solid #f1e2ad;text-align:left}
+.mcard .mq p{font:500 13px/1.45 Inter,sans-serif;color:#3d3a33}
+.mcard .mq a{display:block;margin-top:6px;font:700 11.5px/1.2 Inter,sans-serif;color:#946800;text-decoration:none}
+.mcard .mq a::before{content:"★★★★★ ";color:#e0a91a;letter-spacing:1px}
