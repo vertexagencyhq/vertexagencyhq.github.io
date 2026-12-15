@@ -254,7 +254,7 @@ const acted=()=>get('vxActed')==='1',markActed=()=>set('vxActed','1');
 document.addEventListener('click',e=>{const a=e.target.closest('a[href*="wa.me/"],a[href*="calendly.com"],#fvCopy,a[href^="mailto:"]');if(a)markActed()},true);
 document.addEventListener('submit',e=>{if(e.target.matches('form.suform,#ofForm,#fbForm,form.brief'))markActed()},true);
 // 1) tab reminder: while they're on another tab, the tab title changes every 5 seconds
-const T0=document.title,msgs=['👋 Still there? We reply within 2 hours','🎁 Your free store audit is waiting','💬 Message Vertex on WhatsApp'];let iv=null,i=0;
+const T0=document.title,msgs=['👋 Still there? We reply within 60 minutes','🎁 Your free store audit is waiting','💬 Message Vertex on WhatsApp'];let iv=null,i=0;
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!acted()){i=0;iv=setInterval(()=>{document.title=(i%2===0)?msgs[(i/2)%msgs.length]:T0;i++},5000)}else{clearInterval(iv);iv=null;document.title=T0}});
 // 2) exit intent (computers): mouse heads for the close/back button, once per visit
 const ex=document.getElementById('exitPop');
