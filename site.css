@@ -713,5 +713,30 @@ a.media.rcimg{text-decoration:none}
  .gpanel{padding:12px;border-radius:22px;gap:14px}
  .gctas .btn{flex:1 1 auto;justify-content:center}
 }
-.gpick{grid-template-columns:minmax(0,300px) minmax(0,1fr)}
+@media(min-width:861px){.gpick{grid-template-columns:minmax(0,300px) minmax(0,1fr)}}
 @media(min-width:1101px){.gpanel{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);padding:20px}.gctas .btn{flex:1 1 auto;justify-content:center}}
+/* budget entry */
+.gbud{margin-top:18px;padding:16px;border-radius:16px;background:var(--bg2);border:1px solid var(--line)}
+.gbud>label{display:block;font:700 15px/1.3 Sora,sans-serif;margin-bottom:10px}
+.gbrow{display:flex;gap:10px;flex-wrap:wrap}
+.gbin{flex:1 1 160px;display:flex;align-items:center;background:#fff;border:1px solid #ddd3bc;border-radius:12px;padding:0 12px;min-height:50px}
+.gbin:focus-within{outline:2px solid #e0a91a;outline-offset:1px;border-color:transparent}
+.gbin>span{font:700 18px/1 Sora,sans-serif;color:#946800;margin-right:6px}
+.gbin input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:600 17px/1.2 Inter,sans-serif;color:var(--ink);padding:12px 0}
+.gbin input::-webkit-outer-spin-button,.gbin input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.gbin input{-moz-appearance:textfield}
+.gbrow .btn{flex:0 0 auto;min-height:50px;border:0;cursor:pointer}
+.gchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.gchips button{padding:7px 13px;border-radius:99px;border:1px solid #e3d7b5;background:#fff;color:#5d4500;font:600 13.5px/1 Inter,sans-serif;cursor:pointer}
+.gchips button:hover,.gchips button.on{background:#141414;color:#fcdd5e;border-color:#141414}
+.gbhint{margin-top:10px;font-size:13.5px;color:var(--mute)}
+.gbhint b{color:#141414}
+.gberr{margin-top:8px;font-size:13.5px;color:#b42318;font-weight:600}
+.glink{display:inline-block;margin-top:2px;font-size:14px;font-weight:600;color:#946800;text-decoration:underline;text-underline-offset:3px}
+.gctas{margin-top:12px}
+.sumoney{display:flex;align-items:center;background:#faf8f3;border:1px solid var(--line);border-radius:10px;padding:0 12px;min-height:50px}
+.sumoney:focus-within{outline:2px solid var(--vi);outline-offset:1px;border-color:transparent;background:#fff}
+.sumoney>span{font:700 17px/1 Sora,sans-serif;color:#946800;margin-right:6px}
+.sug .sumoney input{border:0!important;outline:0!important;background:transparent!important;padding:12px 0!important;min-height:0!important}
+@media(max-width:860px){.gbrow .btn{flex:1 1 100%;justify-content:center}}
+@media(min-width:1101px){.gpanel{align-items:start}.gimg{position:sticky;top:110px}}

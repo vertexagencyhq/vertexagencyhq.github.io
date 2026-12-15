@@ -101,21 +101,21 @@ document.querySelectorAll('[data-year]').forEach(e=>e.textContent=today.getFullY
 const setPlan=(sel,pl)=>{if(!sel)return;if(!pl){return}const o=[...sel.options].find(o=>o.value.toLowerCase().startsWith(pl.toLowerCase()+' '));if(o)sel.value=o.value};
 document.querySelectorAll('form.suform').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();
 const fd=new FormData(f),L=['Hi Vertex Agency, I would like to sign up as a client.',''];
-for(const [k,v] of fd.entries()){if(k==='Business name')L.push('','*My business*');if(k==='Plan')L.push('','*My plan*');if(k==='Full name')L.push('*About me*');
+for(let [k,v] of fd.entries()){if(k==='Business name')L.push('','*My business*');if(k==='Budget (USD)')L.push('','*My plan*');if(k==='Full name')L.push('*About me*');
  if(k==='Agreed to terms'){L.push('','I agree to your Terms and Conditions and Privacy Policy.');continue}
- const t=String(v).trim();if(t)L.push((k==='email'?'Email':k)+': '+t)}
+ let t=String(v).trim();if(k==='Budget (USD)'&&t){k='Budget';t='$'+Number(t).toLocaleString('en-US')}if(t)L.push((k==='email'?'Email':k)+': '+t)}
 const url='https://wa.me/'+VERTEX_CONFIG.whatsapp+'?text='+encodeURIComponent(L.join('\n'));
 const w=window.open(url,'_blank');if(w){try{w.opener=null}catch(_){}}else{location.href=url}
 const d=f.querySelector('.sudone');if(d){d.hidden=false;const a=d.querySelector('.sulink');if(a)a.href=url}
 }));
-const pf=document.getElementById('suForm');if(pf)setPlan(document.getElementById('suPlan'),new URLSearchParams(location.search).get('plan'));if(pf){const g=new URLSearchParams(location.search).get('goal'),gs=pf.querySelector('[name="Main goal"]');if(g&&gs){const o=[...gs.options].find(o=>o.text===g);if(o)gs.value=o.value||o.text}}
+const pf=document.getElementById('suForm');if(pf)setPlan(document.getElementById('suPlan'),new URLSearchParams(location.search).get('plan'));if(pf){const bv=new URLSearchParams(location.search).get('budget'),bi=document.getElementById('suBudget');if(bv&&bi)bi.value=bv}if(pf){const g=new URLSearchParams(location.search).get('goal'),gs=pf.querySelector('[name="Main goal"]');if(g&&gs){const o=[...gs.options].find(o=>o.text===g);if(o)gs.value=o.value||o.text}}
 const m=document.getElementById('suModal');if(!m)return;
 const box=m.querySelector('.sumbox');let last=null;
 const open=(pl)=>{last=document.activeElement;const sel=document.getElementById('mPlan');if(pl)setPlan(sel,pl);m.hidden=false;document.documentElement.classList.add('sulock');requestAnimationFrame(()=>m.classList.add('on'));setTimeout(()=>{const f=m.querySelector('input:not([type=hidden]):not(.hp)');f&&f.focus({preventScroll:true})},60)};
 const close=()=>{m.classList.remove('on');document.documentElement.classList.remove('sulock');setTimeout(()=>{m.hidden=true},200);last&&last.focus&&last.focus()};
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="get-started.html"]');if(!a||e.metaKey||e.ctrlKey)return;e.preventDefault();const u=new URL(a.getAttribute('href'),location.href);
 const menu=document.getElementById('links');if(menu&&menu.classList.contains('open')){const mb=document.getElementById('menu');mb&&mb.click()}
-open(u.searchParams.get('plan'));const g=u.searchParams.get('goal'),gs=document.querySelector('#mForm [name="Main goal"]');if(g&&gs){const o=[...gs.options].find(o=>o.text===g);if(o)gs.value=o.value||o.text}});
+open(u.searchParams.get('plan'));const bv=u.searchParams.get('budget'),bi=document.getElementById('mBudget');if(bi)bi.value=bv||'';const g=u.searchParams.get('goal'),gs=document.querySelector('#mForm [name="Main goal"]');if(g&&gs){const o=[...gs.options].find(o=>o.text===g);if(o)gs.value=o.value||o.text}});
 document.getElementById('suClose').addEventListener('click',close);
 m.addEventListener('click',e=>{if(e.target===m)close()});
 document.addEventListener('keydown',e=>{if(m.hidden)return;if(e.key==='Escape')close();if(e.key==='Tab'){const f=[...box.querySelectorAll('a[href],button:not([disabled]),input:not([type=hidden]):not(.hp),select,textarea')].filter(x=>x.offsetParent!==null);if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
@@ -188,3 +188,10 @@ const pick=(t,focus)=>{tabs.forEach(x=>{const on=x===t;x.classList.toggle('on',o
 tabs.forEach((t,i)=>{t.addEventListener('click',()=>pick(t));t.addEventListener('keydown',e=>{const k=e.key;let n=null;if(k==='ArrowDown'||k==='ArrowRight')n=tabs[(i+1)%tabs.length];if(k==='ArrowUp'||k==='ArrowLeft')n=tabs[(i-1+tabs.length)%tabs.length];if(k==='Home')n=tabs[0];if(k==='End')n=tabs[tabs.length-1];if(n){e.preventDefault();pick(n,true)}})});
 // warm up the other pictures once the section is close, so switching is instant
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){document.querySelectorAll('.gpanel img[loading=lazy]').forEach(i=>{const im=new Image();im.src=i.currentSrc||i.src});io.disconnect()}},{rootMargin:'400px'}):null;io&&io.observe(list)})();
+
+/* goal picker: visitor enters their own budget */
+(function(){document.querySelectorAll('form.gbud').forEach(f=>{const inp=f.querySelector('input'),err=f.querySelector('.gberr'),chips=[...f.querySelectorAll('.gchips button')];
+chips.forEach(c=>c.addEventListener('click',()=>{inp.value=c.dataset.v;chips.forEach(x=>x.classList.toggle('on',x===c));err.hidden=true;inp.focus()}));
+inp.addEventListener('input',()=>{chips.forEach(x=>x.classList.toggle('on',x.dataset.v===inp.value));err.hidden=true});
+f.addEventListener('submit',e=>{e.preventDefault();const v=Math.round(Number(inp.value));if(!v||v<1){err.hidden=false;inp.focus();return}
+ const a=document.createElement('a');a.href='get-started.html?goal='+encodeURIComponent(f.dataset.goal)+'&budget='+v;a.hidden=true;document.body.appendChild(a);a.click();a.remove()})})})();
