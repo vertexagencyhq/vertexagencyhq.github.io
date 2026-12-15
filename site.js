@@ -195,3 +195,46 @@ chips.forEach(c=>c.addEventListener('click',()=>{inp.value=c.dataset.v;chips.for
 inp.addEventListener('input',()=>{chips.forEach(x=>x.classList.toggle('on',x.dataset.v===inp.value));err.hidden=true});
 f.addEventListener('submit',e=>{e.preventDefault();const v=Math.round(Number(inp.value));if(!v||v<1){err.hidden=false;inp.focus();return}
  const a=document.createElement('a');a.href='get-started.html?goal='+encodeURIComponent(f.dataset.goal)+'&budget='+v;a.hidden=true;document.body.appendChild(a);a.click();a.remove()})})})();
+/* free store audit */
+(function(){const A=document.getElementById('audit');if(!A)return;
+const $=id=>document.getElementById(id),s1=$('aStep1'),s2=$('aStep2'),s3=$('aStep3');
+const QS=[['reviews','Customer reviews on product pages','trust','Product pages are missing customer reviews'],['ship','Delivery costs shown early','trust','Delivery costs appear too late in checkout'],
+ ['mobile','Easy to buy on a phone','conv','The mobile buying experience needs work'],['cart','Abandoned cart emails','conv','No abandoned cart emails to win back lost sales'],
+ ['social','Posting on social media weekly','mkt','Social media is not bringing in steady traffic'],['track','Tracking set up','mkt','Tracking is missing, so you cannot see what works']];
+let url='',host='',psi=null,psiP=null;
+const show=s=>{[s1,s2,s3].forEach(x=>{x.hidden=x!==s;x.classList.toggle('on',x===s)});const top=A.getBoundingClientRect().top+scrollY-90;if(Math.abs(scrollY-top)>200)scrollTo({top,behavior:'smooth'})};
+const norm=v=>{v=v.trim();if(!v)return null;if(!/^https?:\/\//i.test(v))v='https://'+v;try{const u=new URL(v);if(!u.hostname.includes('.'))return null;return u}catch(_){return null}};
+const runPSI=u=>{const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),55000);
+ const q='https://www.googleapis.com/pagespeedonline/v5/runPagespeed?strategy=mobile&category=performance&category=seo&category=best-practices&url='+encodeURIComponent(u);
+ return fetch(q,{signal:ctl.signal}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>{clearTimeout(t);const c=j.lighthouseResult&&j.lighthouseResult.categories;if(!c)throw 0;
+  const a=j.lighthouseResult.audits||{},fails=Object.values(a).filter(x=>x&&x.score!==null&&x.score<0.5&&x.scoreDisplayMode==='numeric'||x&&x.score===0&&x.scoreDisplayMode==='binary').map(x=>x.title).slice(0,8);
+  return {perf:Math.round(c.performance.score*100),seo:Math.round(c.seo.score*100),bp:Math.round((c['best-practices']||{score:0}).score*100),fails}}).catch(()=>{clearTimeout(t);return null})};
+s1.addEventListener('submit',e=>{e.preventDefault();const u=norm($('aUrl').value);if(!u){$('aErr1').hidden=false;$('aUrl').focus();return}$('aErr1').hidden=true;
+ url=u.origin+u.pathname.replace(/\/$/,'');host=u.hostname.replace(/^www\./,'');psi=null;$('aLive').classList.remove('done','fail');$('aLiveTxt').textContent='Testing '+host+' for speed and SEO…';
+ psiP=runPSI(u.href).then(r=>{psi=r;$('aLive').classList.add(r?'done':'fail');$('aLiveTxt').textContent=r?'Speed and SEO test finished for '+host:'Live test unavailable right now. Our team will check speed by hand.';return r});
+ show(s2);setTimeout(()=>{const f=s2.querySelector('input');f&&f.focus({preventScroll:true})},350)});
+$('aUrl').addEventListener('input',()=>$('aErr1').hidden=true);
+s2.addEventListener('change',()=>$('aErr2').hidden=true);
+s2.addEventListener('submit',async e=>{e.preventDefault();const fd=new FormData(s2);if(QS.some(q=>!fd.get(q[0]))){$('aErr2').hidden=false;return}
+ const btn=s2.querySelector('.abtn');if(!psi&&psiP){btn.disabled=true;btn.textContent='Finishing your store test…';await Promise.race([psiP,new Promise(r=>setTimeout(r,20000))]);btn.disabled=false;btn.innerHTML='See my results →'}
+ const val=a=>a==='yes'?100:a==='unsure'?40:0,ans={};QS.forEach(q=>ans[q[0]]=fd.get(q[0]));
+ const avg=keys=>Math.round(keys.reduce((t,k)=>t+val(ans[k]),0)/keys.length);
+ const cats=[];if(psi){cats.push(['Speed',psi.perf]);cats.push(['SEO',psi.seo])}
+ cats.push(['Trust',avg(['reviews','ship'])],['Conversion',avg(['mobile','cart'])],['Marketing',avg(['social','track'])]);
+ const score=Math.round(cats.reduce((t,c)=>t+c[1],0)/cats.length);
+ const issues=QS.filter(q=>ans[q[0]]!=='yes').map(q=>q[3]);if(psi){if(psi.perf<90)issues.unshift('Homepage loads slowly on phones');if(psi.seo<90)issues.unshift('SEO basics missing on your homepage');psi.fails.forEach(f=>issues.push(f))}
+ const n=Math.max(issues.length,1);
+ $('aStore').textContent=host;$('aScore').textContent=score;$('aRing').style.setProperty('--p',score);$('aRing').dataset.lvl=score>=80?'good':score>=55?'mid':'low';
+ $('aVerdict').textContent=score>=80?'Good, with room to grow':score>=55?'Decent, but sales are slipping through':'Your store is likely losing sales';
+ $('aSum').textContent='We found '+n+' thing'+(n>1?'s':'')+' worth fixing. Your full report shows exactly what and how.';
+ $('aCats').innerHTML=cats.map(([k,v])=>`<div class="acat"><span>${k}</span><div class="abar"><i style="width:${v}%" data-lvl="${v>=80?'good':v>=55?'mid':'low'}"></i></div><b>${v}</b></div>`).join('')+(psi?'':'<div class="acat muted"><span>Speed &amp; SEO</span><div class="abar"><i style="width:0"></i></div><b>🔒</b></div>');
+ const shown=issues.length?issues:['A few smaller improvements'];
+ $('aList').innerHTML=shown.slice(0,6).map((t,i)=>`<div class="aitem"><span class="ab">${i<2?'High':'Medium'}</span><span class="at">${t.replace(/[<>&]/g,'')}</span><span class="ax">How to fix it, step by step…</span></div>`).join('');
+ $('aCount').textContent=n+' finding'+(n>1?'s':'')+' locked in your report';
+ const L=['Hi Vertex Agency, I just ran the free store audit on your website. Please send my full report.','','Store: '+url,'Platform: '+$('aPlat').value,'Score: '+score+'/100'];
+ cats.forEach(([k,v])=>L.push(k+': '+v+'/100'));if(!psi)L.push('Speed & SEO: please check by hand');
+ L.push('','My answers:');QS.forEach(q=>L.push('• '+q[1]+': '+(ans[q[0]]==='unsure'?'Not sure':ans[q[0]]==='yes'?'Yes':'No')));
+ $('aUnlock').href='https://wa.me/'+VERTEX_CONFIG.whatsapp+'?text='+encodeURIComponent(L.join('\n'));
+ show(s3)});
+$('aAgain').addEventListener('click',()=>{s1.reset();s2.reset();show(s1);$('aUrl').focus({preventScroll:true})});
+})();
