@@ -880,3 +880,7 @@ a.media.rcimg{text-decoration:none}
 .mcard .mq p{font:500 13px/1.45 Inter,sans-serif;color:#3d3a33}
 .mcard .mq a{display:block;margin-top:6px;font:700 11.5px/1.2 Inter,sans-serif;color:#946800;text-decoration:none}
 .mcard .mq a::before{content:"— "}
+
+.upl{color:#14a800!important;text-transform:lowercase}
+.reviews .upb{margin-top:10px}
+.tstats{flex-wrap:wrap}
