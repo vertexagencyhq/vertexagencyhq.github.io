@@ -1,97 +1,86 @@
 /* ===== VERTEX AGENCY SITE SETTINGS — edit these values ===== */
 const VERTEX_CONFIG={
-  whatsapp:'447463058242',
-  instagram:{url:'https://www.instagram.com/vertexag12',label:'@vertexag12'},
-  tiktok:{url:'https://tiktok.com/@lithoraagency0',label:'@lithoraagency0'},
-  holidayOffer:{
-    active:true,          // set to false to hide the offer everywhere on the site
-    endDate:'2027-01-31'            // optional, e.g. '2027-01-06'. After this date the offer hides itself.
-  }
+whatsapp:'447463058242',
+instagram:{url:'https://www.instagram.com/vertexag12',label:'@vertexag12'},
+tiktok:{url:'https://tiktok.com/@lithoraagency0',label:'@lithoraagency0'},
+holidayOffer:{
+active:true,          // set to false to hide the offer everywhere on the site
+endDate:'2027-01-31'            // optional, e.g. '2027-01-06'. After this date the offer hides itself.
+}
 };
 /* ============================================================ */
 {
 const C=VERTEX_CONFIG,WA='https://wa.me/'+C.whatsapp;
-
 /* holiday offer on/off */
 const today=new Date();const ymd=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
 const offerOn=C.holidayOffer.active&&!(C.holidayOffer.endDate&&ymd>C.holidayOffer.endDate);
 document.querySelectorAll('[data-offer]').forEach(el=>{el.hidden=!offerOn});
 if(!offerOn)document.querySelectorAll('option[data-offer-opt]').forEach(o=>o.remove());
-
 /* social labels/links from settings */
 document.querySelectorAll('[data-ig]').forEach(a=>a.href=C.instagram.url);
 document.querySelectorAll('[data-tt]').forEach(a=>a.href=C.tiktok.url);
 document.querySelectorAll('[data-ig-label]').forEach(e=>e.textContent=C.instagram.label);
 document.querySelectorAll('[data-tt-label]').forEach(e=>e.textContent=C.tiktok.label);
-
 /* mobile menu */
 const menu=document.getElementById('menu'),links=document.getElementById('links');
 if(menu){menu.addEventListener('click',()=>{const o=links.classList.toggle('open');menu.setAttribute('aria-expanded',o);menu.setAttribute('aria-label',o?'Close menu':'Open menu')});
 links.addEventListener('click',e=>{if(e.target.closest('a')){links.classList.remove('open');menu.setAttribute('aria-expanded','false')}});}
-
 /* dropdown menus: click/tap and keyboard */
 document.querySelectorAll('.dd>button').forEach(b=>{b.addEventListener('click',e=>{const li=b.parentElement;const o=!li.classList.contains('open');document.querySelectorAll('.dd.open').forEach(x=>{if(x!==li){x.classList.remove('open');x.firstElementChild.setAttribute('aria-expanded','false')}});li.classList.toggle('open',o);b.setAttribute('aria-expanded',o)})});
 document.addEventListener('click',e=>{if(!e.target.closest('.dd'))document.querySelectorAll('.dd.open').forEach(x=>{x.classList.remove('open');x.firstElementChild.setAttribute('aria-expanded','false')})});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.dd.open').forEach(x=>{x.classList.remove('open');x.firstElementChild.setAttribute('aria-expanded','false');x.firstElementChild.focus()})});
-
 /* testimonial slider */
 const tg=document.getElementById('tgrid');
 if(tg){
-  const sp=document.getElementById('sPrev'),sn=document.getElementById('sNext'),sd=document.getElementById('sDots');
-  const all=[...tg.querySelectorAll('.tcard')];let vis=all;
-  const off=c=>c.offsetLeft-tg.offsetLeft-4;
-  const cur=()=>{let b=0,bd=1e9;vis.forEach((c,i)=>{const d=Math.abs(off(c)-tg.scrollLeft);if(d<bd){bd=d;b=i}});return b};
-  const go=i=>{i=Math.max(0,Math.min(vis.length-1,i));tg.scrollTo({left:off(vis[i]),behavior:'smooth'})};
-  const sync=()=>{const i=cur();[...sd.children].forEach((d,k)=>d.setAttribute('aria-current',k===i));sp.disabled=tg.scrollLeft<8;sn.disabled=tg.scrollLeft+tg.clientWidth>=tg.scrollWidth-8};
-  const mk=()=>{vis=all.filter(c=>!c.hidden);sd.innerHTML=vis.map((c,i)=>'<button type="button" aria-label="Go to result '+(i+1)+'"></button>').join('');[...sd.children].forEach((d,k)=>d.addEventListener('click',()=>go(k)));sync()};
-  sp.addEventListener('click',()=>go(cur()-1));sn.addEventListener('click',()=>go(cur()+1));
-  tg.addEventListener('scroll',()=>{clearTimeout(tg._t);tg._t=setTimeout(sync,60)});
-  tg.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur()+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur()-1)}});
-  document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.f;all.forEach(c=>c.hidden=!(f==='all'||c.dataset.k===f));tg.scrollLeft=0;mk()}));
-  const ro=new ResizeObserver(sync);ro.observe(tg);mk();
+const sp=document.getElementById('sPrev'),sn=document.getElementById('sNext'),sd=document.getElementById('sDots');
+const all=[...tg.querySelectorAll('.tcard')];let vis=all;
+const off=c=>c.offsetLeft-tg.offsetLeft-4;
+const cur=()=>{let b=0,bd=1e9;vis.forEach((c,i)=>{const d=Math.abs(off(c)-tg.scrollLeft);if(d<bd){bd=d;b=i}});return b};
+const go=i=>{i=Math.max(0,Math.min(vis.length-1,i));tg.scrollTo({left:off(vis[i]),behavior:'smooth'})};
+const sync=()=>{const i=cur();[...sd.children].forEach((d,k)=>d.setAttribute('aria-current',k===i));sp.disabled=tg.scrollLeft<8;sn.disabled=tg.scrollLeft+tg.clientWidth>=tg.scrollWidth-8};
+const mk=()=>{vis=all.filter(c=>!c.hidden);sd.innerHTML=vis.map((c,i)=>'<button type="button" aria-label="Go to result '+(i+1)+'"></button>').join('');[...sd.children].forEach((d,k)=>d.addEventListener('click',()=>go(k)));sync()};
+sp.addEventListener('click',()=>go(cur()-1));sn.addEventListener('click',()=>go(cur()+1));
+tg.addEventListener('scroll',()=>{clearTimeout(tg._t);tg._t=setTimeout(sync,60)});
+tg.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur()+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur()-1)}});
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.f;all.forEach(c=>c.hidden=!(f==='all'||c.dataset.k===f));tg.scrollLeft=0;mk()}));
+const ro=new ResizeObserver(sync);ro.observe(tg);mk();
 }
-
 /* client reviews: filter + slider */
 document.querySelectorAll('.reviews').forEach(sec=>{
-  const g=sec.querySelector('.rgrid'),cards=[...g.children],p=sec.querySelector('[id$="Prev"]'),n=sec.querySelector('[id$="Next"]');
-  const step=()=>{const c=cards.find(x=>!x.hidden);return c?c.getBoundingClientRect().width+20:300};
-  const sync=()=>{p.disabled=g.scrollLeft<8;n.disabled=g.scrollLeft+g.clientWidth>=g.scrollWidth-8};
-  p.addEventListener('click',()=>g.scrollBy({left:-step(),behavior:'smooth'}));n.addEventListener('click',()=>g.scrollBy({left:step(),behavior:'smooth'}));
-  g.addEventListener('scroll',()=>{clearTimeout(g._t);g._t=setTimeout(sync,60)});
-  g.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();n.click()}if(e.key==='ArrowLeft'){e.preventDefault();p.click()}});
-  sec.querySelectorAll('[data-rf]').forEach(b=>b.addEventListener('click',()=>{sec.querySelectorAll('[data-rf]').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.rf;cards.forEach(c=>c.hidden=!(f==='all'||c.dataset.t.split(' ').includes(f)));g.scrollLeft=0;sync()}));
-  const ro=new ResizeObserver(sync);ro.observe(g);sync();
+const g=sec.querySelector('.rgrid'),cards=[...g.children],p=sec.querySelector('[id$="Prev"]'),n=sec.querySelector('[id$="Next"]');
+const step=()=>{const c=cards.find(x=>!x.hidden);return c?c.getBoundingClientRect().width+20:300};
+const sync=()=>{p.disabled=g.scrollLeft<8;n.disabled=g.scrollLeft+g.clientWidth>=g.scrollWidth-8};
+p.addEventListener('click',()=>g.scrollBy({left:-step(),behavior:'smooth'}));n.addEventListener('click',()=>g.scrollBy({left:step(),behavior:'smooth'}));
+g.addEventListener('scroll',()=>{clearTimeout(g._t);g._t=setTimeout(sync,60)});
+g.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();n.click()}if(e.key==='ArrowLeft'){e.preventDefault();p.click()}});
+sec.querySelectorAll('[data-rf]').forEach(b=>b.addEventListener('click',()=>{sec.querySelectorAll('[data-rf]').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.rf;cards.forEach(c=>c.hidden=!(f==='all'||c.dataset.t.split(' ').includes(f)));g.scrollLeft=0;sync()}));
+const ro=new ResizeObserver(sync);ro.observe(g);sync();
 });
-
 /* lightbox */
 const lb=document.getElementById('lb');
 if(lb){
-  const im=document.getElementById('lbimg'),x=document.getElementById('lbx');let last=null;
-  const close=()=>{lb.classList.remove('open');document.body.style.overflow='';if(last)last.focus()};
-  document.querySelectorAll('button.media').forEach(s=>s.addEventListener('click',()=>{last=s;const i=s.querySelector('img');im.src=i.src;im.alt=i.alt;lb.classList.add('open');document.body.style.overflow='hidden';x.focus()}));
-  x.addEventListener('click',close);lb.addEventListener('click',e=>{if(e.target===lb)close()});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('open'))close()});
+const im=document.getElementById('lbimg'),x=document.getElementById('lbx');let last=null;
+const close=()=>{lb.classList.remove('open');document.body.style.overflow='';if(last)last.focus()};
+document.querySelectorAll('button.media').forEach(s=>s.addEventListener('click',()=>{last=s;const i=s.querySelector('img');im.src=i.src;im.alt=i.alt;lb.classList.add('open');document.body.style.overflow='hidden';x.focus()}));
+x.addEventListener('click',close);lb.addEventListener('click',e=>{if(e.target===lb)close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('open'))close()});
 }
-
 /* project brief forms -> WhatsApp */
 document.querySelectorAll('form.brief').forEach(bf=>{
-  const q=k=>bf.querySelector('[data-f="'+k+'"]');const bs=q('send');
-  const upd=()=>{const v=k=>q(k).value.trim();const n=v('name');
-    let t='Hi Vertex Agency'+(n?', my name is '+n:'')+'.\nBusiness type: '+v('type')+'\nMain goal: '+v('goal');
-    if(v('msg'))t+='\n\n'+v('msg');bs.href=WA+'?text='+encodeURIComponent(t)};
-  bf.addEventListener('input',upd);bf.addEventListener('change',upd);bf.addEventListener('submit',e=>e.preventDefault());upd();
+const q=k=>bf.querySelector('[data-f="'+k+'"]');const bs=q('send');
+const upd=()=>{const v=k=>q(k).value.trim();const n=v('name');
+let t='Hi Vertex Agency'+(n?', my name is '+n:'')+'.\nBusiness type: '+v('type')+'\nMain goal: '+v('goal');
+if(v('msg'))t+='\n\n'+v('msg');bs.href=WA+'?text='+encodeURIComponent(t)};
+bf.addEventListener('input',upd);bf.addEventListener('change',upd);bf.addEventListener('submit',e=>e.preventDefault());upd();
 });
-
 /* free store review -> WhatsApp */
 const fbu=document.getElementById('fbUrl');
 document.querySelectorAll('#fbForm').forEach(f=>{const u=f.querySelector('input'),s=f.querySelector('a');
-  const upd=()=>{s.href=WA+'?text='+encodeURIComponent("Hi Vertex Agency, I'd like my free store video review. My store link is: "+u.value.trim())};
-  u.addEventListener('input',upd);f.addEventListener('submit',e=>{e.preventDefault();s.click()});upd()});
-
+const upd=()=>{s.href=WA+'?text='+encodeURIComponent("Hi Vertex Agency, I'd like my free store video review. My store link is: "+u.value.trim())};
+u.addEventListener('input',upd);f.addEventListener('submit',e=>{e.preventDefault();s.click()});upd()});
 /* hero grid lines */
 const g=document.getElementById('hgrid');
 if(g){let s='';for(let x=0;x<=520;x+=52)s+='<line x1="'+x+'" y1="0" x2="'+x+'" y2="470"/>';for(let y=14;y<=470;y+=52)s+='<line x1="0" y1="'+y+'" x2="520" y2="'+y+'"/>';g.innerHTML=s}
-
 document.querySelectorAll('[data-year]').forEach(e=>e.textContent=today.getFullYear());
 }
 /* checklist counter */
@@ -102,8 +91,8 @@ const setPlan=(sel,pl)=>{if(!sel)return;if(!pl){return}const o=[...sel.options].
 document.querySelectorAll('form.suform').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();
 const fd=new FormData(f),L=['Hi Vertex Agency, I would like to sign up as a client.',''];
 for(let [k,v] of fd.entries()){if(k==='Business name')L.push('','*My business*');if(k==='Budget (USD)')L.push('','*My plan*');if(k==='Full name')L.push('*About me*');
- if(k==='Agreed to terms'){L.push('','I agree to your Terms and Conditions and Privacy Policy.');continue}
- let t=String(v).trim();if(k==='Budget (USD)'&&t){k='Budget';t='$'+Number(t).toLocaleString('en-US')}if(t)L.push((k==='email'?'Email':k)+': '+t)}
+if(k==='Agreed to terms'){L.push('','I agree to your Terms and Conditions and Privacy Policy.');continue}
+let t=String(v).trim();if(k==='Budget (USD)'&&t){k='Budget';t='$'+Number(t).toLocaleString('en-US')}if(t)L.push((k==='email'?'Email':k)+': '+t)}
 const url='https://wa.me/'+VERTEX_CONFIG.whatsapp+'?text='+encodeURIComponent(L.join('\n'));
 const w=window.open(url,'_blank');if(w){try{w.opener=null}catch(_){}}else{location.href=url}
 const d=f.querySelector('.sudone');if(d){d.hidden=false;const a=d.querySelector('.sulink');if(a)a.href=url}
@@ -131,16 +120,16 @@ const box=p.querySelector('.ofbox'),tz=document.getElementById('ofTease');let op
 const left=()=>{let t=Math.max(0,end-new Date());const d=Math.floor(t/864e5);t-=d*864e5;const h=Math.floor(t/36e5);t-=h*36e5;const m=Math.floor(t/6e4);const s=Math.floor((t-m*6e4)/1e3);return{d,h,m,s}};
 const pad=n=>String(n).padStart(2,'0');
 const upd=()=>{const L=left();document.getElementById('ofD').textContent=L.d;document.getElementById('ofH').textContent=pad(L.h);document.getElementById('ofM').textContent=pad(L.m);document.getElementById('ofS').textContent=pad(L.s);
- const tl=document.getElementById('ofTLeft');if(tl)tl.textContent=L.d>0?(L.d+(L.d===1?' day':' days')+' left'):(pad(L.h)+':'+pad(L.m)+':'+pad(L.s)+' left')};
+const tl=document.getElementById('ofTLeft');if(tl)tl.textContent=L.d>0?(L.d+(L.d===1?' day':' days')+' left'):(pad(L.h)+':'+pad(L.m)+':'+pad(L.s)+' left')};
 const sget=k=>{try{return sessionStorage.getItem(k)}catch(_){return null}},sset=(k,v)=>{try{sessionStorage.setItem(k,v)}catch(_){}};
 const showTease=()=>{if(!tz||sget('vxTeaseOff'))return;upd();tz.hidden=false;requestAnimationFrame(()=>tz.classList.add('on'));if(!tick)tick=setInterval(upd,1000)};
 const hideTease=()=>{if(!tz)return;tz.classList.remove('on');setTimeout(()=>{tz.hidden=true},250)};
 const show=()=>{if(open)return;const su=document.getElementById('suModal');if(su&&!su.hidden){timer=setTimeout(show,4000);return}
- open=true;stopWatch();last=document.activeElement;hideTease();upd();if(!tick)tick=setInterval(upd,1000);
- p.hidden=false;document.documentElement.classList.add('sulock');requestAnimationFrame(()=>p.classList.add('on'));
- set('vxOfferSeen',String(Date.now()));setTimeout(()=>box.focus({preventScroll:true}),60)};
+open=true;stopWatch();last=document.activeElement;hideTease();upd();if(!tick)tick=setInterval(upd,1000);
+p.hidden=false;document.documentElement.classList.add('sulock');requestAnimationFrame(()=>p.classList.add('on'));
+set('vxOfferSeen',String(Date.now()));setTimeout(()=>box.focus({preventScroll:true}),60)};
 const hide=(claimed)=>{open=false;p.classList.remove('on');document.documentElement.classList.remove('sulock');setTimeout(()=>{p.hidden=true},200);last&&last.focus&&last.focus();
- if(claimed===true){set('vxOfferState','claimed');hideTease()}else{if(get('vxOfferState')!=='claimed')set('vxOfferState','dismissed');setTimeout(showTease,350)}};
+if(claimed===true){set('vxOfferState','claimed');hideTease()}else{if(get('vxOfferState')!=='claimed')set('vxOfferState','dismissed');setTimeout(showTease,350)}};
 let timer=null;const y0=window.scrollY||0;const onScroll=e=>{if(timer)return;if(e&&e.type==='scroll'&&Math.abs((window.scrollY||0)-y0)<40)return;timer=setTimeout(show,7000)};
 const stopWatch=()=>{window.removeEventListener('scroll',onScroll);window.removeEventListener('wheel',onScroll);window.removeEventListener('touchmove',onScroll);clearTimeout(timer)};
 const state=get('vxOfferState'),seen=get('vxOfferSeen');
@@ -161,8 +150,8 @@ const w=window.open(url,'_blank');if(w){try{w.opener=null}catch(_){}}else{locati
 /* client videos: sound on every play, a fresh start on replay, and only one playing at a time */
 (function(){const vs=[...document.querySelectorAll('.vfvid video')];if(!vs.length)return;
 vs.forEach(v=>{v.muted=false;v.volume=1;
- v.addEventListener('play',()=>{v.muted=false;if(v.volume===0)v.volume=1;vs.forEach(o=>{if(o!==v&&!o.paused)o.pause()})});
- v.addEventListener('ended',()=>{const t=v.getAttribute('src');v.removeAttribute('src');v.load();v.setAttribute('src',t);v.load()});
+v.addEventListener('play',()=>{v.muted=false;if(v.volume===0)v.volume=1;vs.forEach(o=>{if(o!==v&&!o.paused)o.pause()})});
+v.addEventListener('ended',()=>{const t=v.getAttribute('src');v.removeAttribute('src');v.load();v.setAttribute('src',t);v.load()});
 });})();
 /* plan slider dots (phones) */
 (function(){document.querySelectorAll('.plans').forEach(row=>{const sw=row.nextElementSibling;if(!sw||!sw.classList.contains('pswipe'))return;const dots=sw.querySelector('.pdots'),cards=[...row.querySelectorAll('.plan')];
@@ -178,64 +167,63 @@ const items=[...row.children],dots=nav.querySelector('.hsdots'),pv=nav.querySele
 dots.innerHTML=items.map(()=>'<i></i>').join('');const ds=[...dots.children];
 const step=()=>Math.max(items[0].offsetWidth+parseFloat(getComputedStyle(row).columnGap||18),row.clientWidth*0.8);
 const upd=()=>{const max=row.scrollWidth-row.clientWidth-2;let cur=0,bd=1e9;const rl=row.getBoundingClientRect().left+parseFloat(getComputedStyle(row).paddingLeft||0);items.forEach((c,i)=>{const d=Math.abs(c.getBoundingClientRect().left-rl);if(d<bd){bd=d;cur=i}});if(row.scrollLeft>=max)cur=items.length-1;
- ds.forEach((d,i)=>d.classList.toggle('on',i===cur));pv.disabled=row.scrollLeft<=2;nx.disabled=row.scrollLeft>=max;nav.style.display=row.scrollWidth<=row.clientWidth+4?'none':''};
+ds.forEach((d,i)=>d.classList.toggle('on',i===cur));pv.disabled=row.scrollLeft<=2;nx.disabled=row.scrollLeft>=max;nav.style.display=row.scrollWidth<=row.clientWidth+4?'none':''};
 pv.addEventListener('click',()=>row.scrollBy({left:-step(),behavior:'smooth'}));nx.addEventListener('click',()=>row.scrollBy({left:step(),behavior:'smooth'}));
 row.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});addEventListener('resize',upd);upd()})})();
 /* goal picker tabs */
 (function(){const list=document.querySelector('.gtabs');if(!list)return;const tabs=[...list.querySelectorAll('.gtab')];
 const pick=(t,focus)=>{tabs.forEach(x=>{const on=x===t;x.classList.toggle('on',on);x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;const p=document.getElementById(x.getAttribute('aria-controls'));if(p){p.hidden=!on;p.classList.toggle('on',on)}});
- if(focus)t.focus();if(matchMedia('(max-width:860px)').matches)t.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})};
+if(focus)t.focus();if(matchMedia('(max-width:860px)').matches)t.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})};
 tabs.forEach((t,i)=>{t.addEventListener('click',()=>pick(t));t.addEventListener('keydown',e=>{const k=e.key;let n=null;if(k==='ArrowDown'||k==='ArrowRight')n=tabs[(i+1)%tabs.length];if(k==='ArrowUp'||k==='ArrowLeft')n=tabs[(i-1+tabs.length)%tabs.length];if(k==='Home')n=tabs[0];if(k==='End')n=tabs[tabs.length-1];if(n){e.preventDefault();pick(n,true)}})});
 // warm up the other pictures once the section is close, so switching is instant
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){document.querySelectorAll('.gpanel img[loading=lazy]').forEach(i=>{const im=new Image();im.src=i.currentSrc||i.src});io.disconnect()}},{rootMargin:'400px'}):null;io&&io.observe(list)})();
-
 /* goal picker: visitor enters their own budget */
 (function(){document.querySelectorAll('form.gbud').forEach(f=>{const inp=f.querySelector('input'),err=f.querySelector('.gberr'),chips=[...f.querySelectorAll('.gchips button')];
 chips.forEach(c=>c.addEventListener('click',()=>{inp.value=c.dataset.v;chips.forEach(x=>x.classList.toggle('on',x===c));err.hidden=true;inp.focus()}));
 inp.addEventListener('input',()=>{chips.forEach(x=>x.classList.toggle('on',x.dataset.v===inp.value));err.hidden=true});
 f.addEventListener('submit',e=>{e.preventDefault();const v=Math.round(Number(inp.value));if(!v||v<1){err.hidden=false;inp.focus();return}
- const a=document.createElement('a');a.href='get-started.html?goal='+encodeURIComponent(f.dataset.goal)+'&budget='+v;a.hidden=true;document.body.appendChild(a);a.click();a.remove()})})})();
+const a=document.createElement('a');a.href='get-started.html?goal='+encodeURIComponent(f.dataset.goal)+'&budget='+v;a.hidden=true;document.body.appendChild(a);a.click();a.remove()})})})();
 /* free store audit */
 (function(){const A=document.getElementById('audit');if(!A)return;
 const $=id=>document.getElementById(id),s1=$('aStep1'),s2=$('aStep2'),s3=$('aStep3');
 const QS=[['reviews','Customer reviews on product pages','trust','Product pages are missing customer reviews'],['ship','Delivery costs shown early','trust','Delivery costs appear too late in checkout'],
- ['mobile','Easy to buy on a phone','conv','The mobile buying experience needs work'],['cart','Abandoned cart emails','conv','No abandoned cart emails to win back lost sales'],
- ['social','Posting on social media weekly','mkt','Social media is not bringing in steady traffic'],['track','Tracking set up','mkt','Tracking is missing, so you cannot see what works']];
+['mobile','Easy to buy on a phone','conv','The mobile buying experience needs work'],['cart','Abandoned cart emails','conv','No abandoned cart emails to win back lost sales'],
+['social','Posting on social media weekly','mkt','Social media is not bringing in steady traffic'],['track','Tracking set up','mkt','Tracking is missing, so you cannot see what works']];
 let url='',host='',psi=null,psiP=null;
 const show=s=>{[s1,s2,s3].forEach(x=>{x.hidden=x!==s;x.classList.toggle('on',x===s)});const top=A.getBoundingClientRect().top+scrollY-90;if(Math.abs(scrollY-top)>200)scrollTo({top,behavior:'smooth'})};
 const norm=v=>{v=v.trim();if(!v)return null;if(!/^https?:\/\//i.test(v))v='https://'+v;try{const u=new URL(v);if(!u.hostname.includes('.'))return null;return u}catch(_){return null}};
 const runPSI=u=>{const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),55000);
- const q='https://www.googleapis.com/pagespeedonline/v5/runPagespeed?strategy=mobile&category=performance&category=seo&category=best-practices&url='+encodeURIComponent(u);
- return fetch(q,{signal:ctl.signal}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>{clearTimeout(t);const c=j.lighthouseResult&&j.lighthouseResult.categories;if(!c)throw 0;
-  const a=j.lighthouseResult.audits||{},fails=Object.values(a).filter(x=>x&&x.score!==null&&x.score<0.5&&x.scoreDisplayMode==='numeric'||x&&x.score===0&&x.scoreDisplayMode==='binary').map(x=>x.title).slice(0,8);
-  return {perf:Math.round(c.performance.score*100),seo:Math.round(c.seo.score*100),bp:Math.round((c['best-practices']||{score:0}).score*100),fails}}).catch(()=>{clearTimeout(t);return null})};
+const q='https://www.googleapis.com/pagespeedonline/v5/runPagespeed?strategy=mobile&category=performance&category=seo&category=best-practices&url='+encodeURIComponent(u);
+return fetch(q,{signal:ctl.signal}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>{clearTimeout(t);const c=j.lighthouseResult&&j.lighthouseResult.categories;if(!c)throw 0;
+const a=j.lighthouseResult.audits||{},fails=Object.values(a).filter(x=>x&&x.score!==null&&x.score<0.5&&x.scoreDisplayMode==='numeric'||x&&x.score===0&&x.scoreDisplayMode==='binary').map(x=>x.title).slice(0,8);
+return {perf:Math.round(c.performance.score*100),seo:Math.round(c.seo.score*100),bp:Math.round((c['best-practices']||{score:0}).score*100),fails}}).catch(()=>{clearTimeout(t);return null})};
 s1.addEventListener('submit',e=>{e.preventDefault();const u=norm($('aUrl').value);if(!u){$('aErr1').hidden=false;$('aUrl').focus();return}$('aErr1').hidden=true;
- url=u.origin+u.pathname.replace(/\/$/,'');host=u.hostname.replace(/^www\./,'');psi=null;$('aLive').classList.remove('done','fail');$('aLiveTxt').textContent='Testing '+host+' for speed and SEO…';
- psiP=runPSI(u.href).then(r=>{psi=r;$('aLive').classList.add(r?'done':'fail');$('aLiveTxt').textContent=r?'Speed and SEO test finished for '+host:'Live test unavailable right now. Our team will check speed by hand.';return r});
- show(s2);setTimeout(()=>{const f=s2.querySelector('input');f&&f.focus({preventScroll:true})},350)});
+url=u.origin+u.pathname.replace(/\/$/,'');host=u.hostname.replace(/^www\./,'');psi=null;$('aLive').classList.remove('done','fail');$('aLiveTxt').textContent='Testing '+host+' for speed and SEO…';
+psiP=runPSI(u.href).then(r=>{psi=r;$('aLive').classList.add(r?'done':'fail');$('aLiveTxt').textContent=r?'Speed and SEO test finished for '+host:'Live test unavailable right now. Our team will check speed by hand.';return r});
+show(s2);setTimeout(()=>{const f=s2.querySelector('input');f&&f.focus({preventScroll:true})},350)});
 $('aUrl').addEventListener('input',()=>$('aErr1').hidden=true);
 s2.addEventListener('change',()=>$('aErr2').hidden=true);
 s2.addEventListener('submit',async e=>{e.preventDefault();const fd=new FormData(s2);if(QS.some(q=>!fd.get(q[0]))){$('aErr2').hidden=false;return}
- const btn=s2.querySelector('.abtn');if(!psi&&psiP){btn.disabled=true;btn.textContent='Finishing your store test…';await Promise.race([psiP,new Promise(r=>setTimeout(r,20000))]);btn.disabled=false;btn.innerHTML='See my results →'}
- const val=a=>a==='yes'?100:a==='unsure'?40:0,ans={};QS.forEach(q=>ans[q[0]]=fd.get(q[0]));
- const avg=keys=>Math.round(keys.reduce((t,k)=>t+val(ans[k]),0)/keys.length);
- const cats=[];if(psi){cats.push(['Speed',psi.perf]);cats.push(['SEO',psi.seo])}
- cats.push(['Trust',avg(['reviews','ship'])],['Conversion',avg(['mobile','cart'])],['Marketing',avg(['social','track'])]);
- const score=Math.round(cats.reduce((t,c)=>t+c[1],0)/cats.length);
- const issues=QS.filter(q=>ans[q[0]]!=='yes').map(q=>q[3]);if(psi){if(psi.perf<90)issues.unshift('Homepage loads slowly on phones');if(psi.seo<90)issues.unshift('SEO basics missing on your homepage');psi.fails.forEach(f=>issues.push(f))}
- const n=Math.max(issues.length,1);
- $('aStore').textContent=host;$('aScore').textContent=score;$('aRing').style.setProperty('--p',score);$('aRing').dataset.lvl=score>=80?'good':score>=55?'mid':'low';
- $('aVerdict').textContent=score>=80?'Good, with room to grow':score>=55?'Decent, but sales are slipping through':'Your store is likely losing sales';
- $('aSum').textContent='We found '+n+' thing'+(n>1?'s':'')+' worth fixing. Your full report shows exactly what and how.';
- $('aCats').innerHTML=cats.map(([k,v])=>`<div class="acat"><span>${k}</span><div class="abar"><i style="width:${v}%" data-lvl="${v>=80?'good':v>=55?'mid':'low'}"></i></div><b>${v}</b></div>`).join('')+(psi?'':'<div class="acat muted"><span>Speed &amp; SEO</span><div class="abar"><i style="width:0"></i></div><b>🔒</b></div>');
- const shown=issues.length?issues:['A few smaller improvements'];
- $('aList').innerHTML=shown.slice(0,6).map((t,i)=>`<div class="aitem"><span class="ab">${i<2?'High':'Medium'}</span><span class="at">${t.replace(/[<>&]/g,'')}</span><span class="ax">How to fix it, step by step…</span></div>`).join('');
- $('aCount').textContent=n+' finding'+(n>1?'s':'')+' locked in your report';
- const L=['Hi Vertex Agency, I just ran the free store audit on your website. Please send my full report.','','Store: '+url,'Platform: '+$('aPlat').value,'Score: '+score+'/100'];
- cats.forEach(([k,v])=>L.push(k+': '+v+'/100'));if(!psi)L.push('Speed & SEO: please check by hand');
- L.push('','My answers:');QS.forEach(q=>L.push('• '+q[1]+': '+(ans[q[0]]==='unsure'?'Not sure':ans[q[0]]==='yes'?'Yes':'No')));
- $('aUnlock').href='https://wa.me/'+VERTEX_CONFIG.whatsapp+'?text='+encodeURIComponent(L.join('\n'));
- show(s3)});
+const btn=s2.querySelector('.abtn');if(!psi&&psiP){btn.disabled=true;btn.textContent='Finishing your store test…';await Promise.race([psiP,new Promise(r=>setTimeout(r,20000))]);btn.disabled=false;btn.innerHTML='See my results →'}
+const val=a=>a==='yes'?100:a==='unsure'?40:0,ans={};QS.forEach(q=>ans[q[0]]=fd.get(q[0]));
+const avg=keys=>Math.round(keys.reduce((t,k)=>t+val(ans[k]),0)/keys.length);
+const cats=[];if(psi){cats.push(['Speed',psi.perf]);cats.push(['SEO',psi.seo])}
+cats.push(['Trust',avg(['reviews','ship'])],['Conversion',avg(['mobile','cart'])],['Marketing',avg(['social','track'])]);
+const score=Math.round(cats.reduce((t,c)=>t+c[1],0)/cats.length);
+const issues=QS.filter(q=>ans[q[0]]!=='yes').map(q=>q[3]);if(psi){if(psi.perf<90)issues.unshift('Homepage loads slowly on phones');if(psi.seo<90)issues.unshift('SEO basics missing on your homepage');psi.fails.forEach(f=>issues.push(f))}
+const n=Math.max(issues.length,1);
+$('aStore').textContent=host;$('aScore').textContent=score;$('aRing').style.setProperty('--p',score);$('aRing').dataset.lvl=score>=80?'good':score>=55?'mid':'low';
+$('aVerdict').textContent=score>=80?'Good, with room to grow':score>=55?'Decent, but sales are slipping through':'Your store is likely losing sales';
+$('aSum').textContent='We found '+n+' thing'+(n>1?'s':'')+' worth fixing. Your full report shows exactly what and how.';
+$('aCats').innerHTML=cats.map(([k,v])=>`<div class="acat"><span>${k}</span><div class="abar"><i style="width:${v}%" data-lvl="${v>=80?'good':v>=55?'mid':'low'}"></i></div><b>${v}</b></div>`).join('')+(psi?'':'<div class="acat muted"><span>Speed &amp; SEO</span><div class="abar"><i style="width:0"></i></div><b>🔒</b></div>');
+const shown=issues.length?issues:['A few smaller improvements'];
+$('aList').innerHTML=shown.slice(0,6).map((t,i)=>`<div class="aitem"><span class="ab">${i<2?'High':'Medium'}</span><span class="at">${t.replace(/[<>&]/g,'')}</span><span class="ax">How to fix it, step by step…</span></div>`).join('');
+$('aCount').textContent=n+' finding'+(n>1?'s':'')+' locked in your report';
+const L=['Hi Vertex Agency, I just ran the free store audit on your website. Please send my full report.','','Store: '+url,'Platform: '+$('aPlat').value,'Score: '+score+'/100'];
+cats.forEach(([k,v])=>L.push(k+': '+v+'/100'));if(!psi)L.push('Speed & SEO: please check by hand');
+L.push('','My answers:');QS.forEach(q=>L.push('• '+q[1]+': '+(ans[q[0]]==='unsure'?'Not sure':ans[q[0]]==='yes'?'Yes':'No')));
+$('aUnlock').href='https://wa.me/'+VERTEX_CONFIG.whatsapp+'?text='+encodeURIComponent(L.join('\n'));
+show(s3)});
 $('aAgain').addEventListener('click',()=>{s1.reset();s2.reset();show(s1);$('aUrl').focus({preventScroll:true})});
 })();
 /* Fiverr links: hand visitors a ready first message (Fiverr can't be pre-filled) */
@@ -259,12 +247,12 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&!acted()){
 // 2) exit intent (computers): mouse heads for the close/back button, once per visit
 const ex=document.getElementById('exitPop');
 if(ex){let shown=sget('vxExit')==='1';const busy=()=>[...document.querySelectorAll('#suModal,#ofPop,#fvPop')].some(m=>m&&!m.hidden);
- const show=()=>{if(shown||acted()||busy())return;shown=true;sset('vxExit','1');ex.hidden=false;document.documentElement.classList.add('sulock');requestAnimationFrame(()=>ex.classList.add('on'))};
- const hide=()=>{ex.classList.remove('on');document.documentElement.classList.remove('sulock');setTimeout(()=>{ex.hidden=true},200)};
- setTimeout(()=>document.addEventListener('mouseout',e=>{if(!e.relatedTarget&&e.clientY<=8&&matchMedia('(hover:hover)').matches)show()}),8000);
- ['exClose','exNo'].forEach(id=>document.getElementById(id).addEventListener('click',hide));document.getElementById('exAudit').addEventListener('click',hide);
- ex.addEventListener('click',e=>{if(e.target===ex)hide()});document.addEventListener('keydown',e=>{if(!ex.hidden&&e.key==='Escape')hide()});
- ex.querySelector('a[href*="wa.me"]').addEventListener('click',hide)}
+const show=()=>{if(shown||acted()||busy())return;shown=true;sset('vxExit','1');ex.hidden=false;document.documentElement.classList.add('sulock');requestAnimationFrame(()=>ex.classList.add('on'))};
+const hide=()=>{ex.classList.remove('on');document.documentElement.classList.remove('sulock');setTimeout(()=>{ex.hidden=true},200)};
+setTimeout(()=>document.addEventListener('mouseout',e=>{if(!e.relatedTarget&&e.clientY<=8&&matchMedia('(hover:hover)').matches)show()}),8000);
+['exClose','exNo'].forEach(id=>document.getElementById(id).addEventListener('click',hide));document.getElementById('exAudit').addEventListener('click',hide);
+ex.addEventListener('click',e=>{if(e.target===ex)hide()});document.addEventListener('keydown',e=>{if(!ex.hidden&&e.key==='Escape')hide()});
+ex.querySelector('a[href*="wa.me"]').addEventListener('click',hide)}
 // 3) welcome-back note when they return on another day without having contacted us
 const tw=document.getElementById('wbToast');const now=Date.now(),lastV=Number(get('vxLastVisit')||0);set('vxLastVisit',String(now));
 if(tw&&lastV&&now-lastV>6*3600e3&&!acted()&&!sget('vxWB')){sset('vxWB','1');setTimeout(()=>{tw.hidden=false;requestAnimationFrame(()=>tw.classList.add('on'));setTimeout(()=>{tw.classList.remove('on');setTimeout(()=>tw.hidden=true,300)},15000)},4000)}
