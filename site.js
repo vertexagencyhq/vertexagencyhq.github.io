@@ -133,8 +133,10 @@ if(claimed===true){set('vxOfferState','claimed');hideTease()}else{if(get('vxOffe
 let timer=null;const y0=window.scrollY||0;const onScroll=e=>{if(timer)return;if(e&&e.type==='scroll'&&Math.abs((window.scrollY||0)-y0)<40)return;timer=setTimeout(show,7000)};
 const stopWatch=()=>{window.removeEventListener('scroll',onScroll);window.removeEventListener('wheel',onScroll);window.removeEventListener('touchmove',onScroll);clearTimeout(timer)};
 const state=get('vxOfferState'),seen=get('vxOfferSeen');
-// first visit: pop up 7 seconds after the visitor starts scrolling. Once seen, it only opens again from the corner teaser.
-if(state==='claimed'){}else if(seen||state==='dismissed'){showTease()}else{window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('wheel',onScroll,{passive:true});window.addEventListener('touchmove',onScroll,{passive:true})}
+// first visit: pop up 20 seconds after the visitor arrives (waits if another pop-up is open). Once seen, it only opens again from the corner teaser.
+const busyNow=()=>[...document.querySelectorAll('#suModal,#fvPop,#exitPop')].some(m=>m&&!m.hidden);
+const tryShow=()=>{if(busyNow()){timer=setTimeout(tryShow,5000);return}show()};
+if(state==='claimed'){}else if(seen||state==='dismissed'){showTease()}else{timer=setTimeout(tryShow,20000)}
 document.getElementById('ofClose').addEventListener('click',()=>hide());
 document.getElementById('ofNo').addEventListener('click',()=>hide());
 p.addEventListener('click',e=>{if(e.target===p)hide()});
