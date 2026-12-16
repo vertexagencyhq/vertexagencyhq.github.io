@@ -887,3 +887,14 @@ a.media.rcimg{text-decoration:none}
 .mcard .mprof{display:flex;flex-direction:column;align-items:center;color:inherit;text-decoration:none}.mcard .mprof:hover b{text-decoration:underline}
 .mcard .mvp{display:block;margin-top:10px;padding:9px 14px;border-radius:99px;background:var(--grad);color:#141006;font:700 13px/1.2 Inter,sans-serif;text-decoration:none}.mcard .mvp:hover{filter:brightness(1.05)}
 .mcard .mig{background:#141414;color:#fcdd5e}
+
+.tlnote{max-width:860px;margin:0 auto 28px;padding:14px 18px;border-radius:14px;background:#faf6e8;border:1px solid #efe2b5;font-size:14.5px;color:#4a4232}
+.tlgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.tlcard{display:flex;flex-direction:column;padding:22px;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 6px 24px rgba(20,16,6,.05)}
+.tltag{align-self:flex-start;padding:4px 10px;border-radius:99px;background:#141414;color:#fcdd5e;font:700 11.5px/1 Inter,sans-serif;text-transform:uppercase;letter-spacing:.04em}
+.tlcard h3{margin:14px 0 6px;font-size:18px;line-height:1.3}
+.tlcard p{margin:0;color:#5b5446;font-size:15px;flex:1}
+.tlfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px}
+.tlprice{font:800 20px/1 Inter,sans-serif}.tlprice small{font-weight:500;font-size:12px;color:#7a715e}
+.tlbuy{padding:10px 18px}
+.tlcta{margin:48px auto 0;max-width:760px;text-align:center;padding:34px 24px;border-radius:22px;background:#141414;color:#fff}.tlcta p{color:#d6cfbf;margin:10px auto 22px}
