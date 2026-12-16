@@ -260,3 +260,25 @@ const tw=document.getElementById('wbToast');const now=Date.now(),lastV=Number(ge
 if(tw&&lastV&&now-lastV>6*3600e3&&!acted()&&!sget('vxWB')){sset('vxWB','1');setTimeout(()=>{tw.hidden=false;requestAnimationFrame(()=>tw.classList.add('on'));setTimeout(()=>{tw.classList.remove('on');setTimeout(()=>tw.hidden=true,300)},15000)},4000)}
 if(tw)document.getElementById('wbX').addEventListener('click',()=>{tw.classList.remove('on');setTimeout(()=>tw.hidden=true,300)});
 })();
+/* ---- cookie consent + Google Analytics (loads only after Accept) ---- */
+(()=>{const ID=window.VX_GA;if(!ID)return;let st=null;try{st=localStorage.getItem('vxConsent')}catch(e){}
+window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+let loaded=false;const load=()=>{if(loaded)return;loaded=true;const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.appendChild(s);gtag('js',new Date());gtag('config',ID,{anonymize_ip:true})};
+const bar=document.createElement('div');bar.className='ckbar';bar.setAttribute('role','dialog');bar.setAttribute('aria-label','Cookie choice');bar.hidden=true;
+bar.innerHTML='<p>We use analytics cookies to see how visitors use our website so we can improve it. They only run if you accept. <a href="privacy-policy.html">Privacy policy</a></p><div class="ckbtns"><button type="button" class="btn sec" data-ck="no">Reject</button><button type="button" class="btn pri" data-ck="yes">Accept</button></div>';
+document.body.appendChild(bar);
+const save=v=>{try{localStorage.setItem('vxConsent',v)}catch(e){}bar.hidden=true;if(v==='yes')load();else if(loaded){location.reload()}};
+bar.addEventListener('click',e=>{const b=e.target.closest('[data-ck]');if(b)save(b.dataset.ck)});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-cookie-settings]');if(a){e.preventDefault();bar.hidden=false}});
+if(st==='yes')load();else if(st!=='no')setTimeout(()=>{bar.hidden=false},1200);
+// key actions -> GA events (only sent once analytics is loaded)
+const ev=(n,p)=>{if(loaded)gtag('event',n,p||{})};
+document.addEventListener('click',e=>{const a=e.target.closest('a,button');if(!a)return;const h=a.getAttribute('href')||'';
+if(/wa\.me|whatsapp/i.test(h))ev('generate_lead',{method:'whatsapp',link_text:(a.innerText||'').trim().slice(0,60)});
+else if(/calendly\.com/.test(h))ev('generate_lead',{method:'calendly'});
+else if(/^mailto:/.test(h))ev('generate_lead',{method:'email'});
+else if(/fiverr\.com/.test(h))ev('click_fiverr');else if(/upwork\.com/.test(h))ev('click_upwork');
+else if(/coachli\.co/.test(h))ev('click_tool_buy',{tool:(a.closest('.tlcard')?.querySelector('h3')?.innerText||'').slice(0,80)});
+},true);
+document.addEventListener('submit',e=>ev('form_submit',{form_id:e.target.id||''}),true);
+})();
