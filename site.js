@@ -292,3 +292,40 @@ box.addEventListener('click',e=>{if(e.target===box)close();const b=e.target.clos
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!box.hidden)close()});
 document.addEventListener('click',e=>{const a=e.target.closest('a[href*="wa.me"]');if(!a||e.defaultPrevented)return;e.preventDefault();pending=a.href;box.hidden=false;box.querySelector('[data-wt=go]').focus()});
 })();
+(function(){
+var out=document.getElementById('esgOut');if(!out)return;
+var nI=document.getElementById('esgName'),tI=document.getElementById('esgTitle'),bI=document.getElementById('esgBye'),txt=document.getElementById('esgTxt'),ok=document.getElementById('esgOk');
+var G='#b8860b';
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function html(){
+return '<table cellpadding="0" cellspacing="0" border="0" style="font-family:Arial,Helvetica,sans-serif;color:#141414;border-collapse:collapse;">'
++'<tr><td style="padding:0 0 10px 0;font-size:14px;color:#555555;">'+esc(bI.value)+'</td></tr>'
++'<tr><td style="border-left:3px solid '+G+';padding:2px 0 2px 14px;">'
++'<div style="font-size:16px;font-weight:bold;color:#141414;line-height:1.3;">'+esc(nI.value)+'</div>'
++'<div style="font-size:13px;color:'+G+';font-weight:bold;line-height:1.4;padding-bottom:8px;">'+esc(tI.value)+'</div>'
++'<div style="font-size:15px;font-weight:bold;letter-spacing:2px;color:#141414;line-height:1.2;">VERTEX <span style="color:'+G+';">AGENCY</span></div>'
++'<div style="font-size:12px;color:#777777;padding-bottom:8px;">We help online stores grow sales</div>'
++'<div style="font-size:13px;line-height:1.7;color:#333333;">Website: <a href="https://vertexagency.uk" style="color:'+G+';text-decoration:none;font-weight:bold;">vertexagency.uk</a><br>'
++'Email: <a href="mailto:contact@vertexagency.uk" style="color:#333333;text-decoration:none;">contact@vertexagency.uk</a><br>'
++'WhatsApp: <a href="https://wa.me/447463058242" style="color:#333333;text-decoration:none;">+44 7463 058242</a></div>'
++'<div style="font-size:11.5px;color:#888888;padding-top:6px;">Replies within 60 minutes, 9am&ndash;9pm UK time</div>'
++'</td></tr></table>';
+}
+function text(){return bI.value+'\n'+nI.value+'\n'+tI.value+'\n\nVertex Agency | We help online stores grow sales\nWebsite: https://vertexagency.uk\nEmail: contact@vertexagency.uk\nWhatsApp: +44 7463 058242\nReplies within 60 minutes, 9am-9pm UK time';}
+function render(){out.innerHTML=html();txt.textContent=text();ok.textContent='';}
+[nI,tI,bI].forEach(function(i){i.addEventListener('input',render);});
+var chips=document.querySelectorAll('.esgc');
+chips.forEach(function(c){c.addEventListener('click',function(){nI.value=c.dataset.n;tI.value=c.dataset.t;chips.forEach(function(x){x.setAttribute('aria-pressed',String(x===c));});render();});});
+function selCopy(el){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);var done=false;try{done=document.execCommand('copy');}catch(e){}s.removeAllRanges();return done;}
+document.getElementById('esgRich').addEventListener('click',function(){
+var h=html(),t=text();
+if(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write){navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([h],{type:'text/html'}),'text/plain':new Blob([t],{type:'text/plain'})})]).then(function(){ok.textContent='Copied! Paste it into your signature settings.';},function(){ok.textContent=selCopy(out)?'Copied! Paste it into your signature settings.':'Press and hold the preview to copy it.';});}
+else{ok.textContent=selCopy(out)?'Copied! Paste it into your signature settings.':'Press and hold the preview to copy it.';}
+});
+document.getElementById('esgPlain').addEventListener('click',function(){
+var t=text();
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){ok.textContent='Copied! Now paste it in your phone app: Settings, then Signature.';},function(){ok.textContent=selCopy(txt)?'Copied! Now paste it in your phone app.':'Press and hold the grey box to copy it.';});}
+else{ok.textContent=selCopy(txt)?'Copied! Now paste it in your phone app.':'Press and hold the grey box to copy it.';}
+});
+render();
+})();
