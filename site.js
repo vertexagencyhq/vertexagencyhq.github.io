@@ -277,7 +277,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('a,button');if(!a
 if(/wa\.me|whatsapp/i.test(h))ev('generate_lead',{method:'whatsapp',link_text:(a.innerText||'').trim().slice(0,60)});
 else if(/calendly\.com/.test(h))ev('generate_lead',{method:'calendly'});
 else if(/^mailto:/.test(h))ev('generate_lead',{method:'email'});
-else if(/fiverr\.com/.test(h))ev('click_fiverr');else if(/upwork\.com/.test(h))ev('click_upwork');
+else if(/fiverr\.com/.test(h))ev('click_fiverr');else if(/upwork\.com/.test(h))ev('click_upwork');else if(/trustpilot\.com/.test(h))ev('click_trustpilot');
 else if(/coachli\.co/.test(h))ev('click_tool_buy',{tool:(a.closest('.tlcard')?.querySelector('h3')?.innerText||'').slice(0,80)});
 },true);
 document.addEventListener('submit',e=>ev('form_submit',{form_id:e.target.id||''}),true);
