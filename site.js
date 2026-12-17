@@ -282,3 +282,13 @@ else if(/coachli\.co/.test(h))ev('click_tool_buy',{tool:(a.closest('.tlcard')?.q
 },true);
 document.addEventListener('submit',e=>ev('form_submit',{form_id:e.target.id||''}),true);
 })();
+/* ---- one-time WhatsApp heads-up (new number: WhatsApp shows a "Do you trust this business?" check) ---- */
+(()=>{let seen=false;try{seen=localStorage.getItem('vxWaTip')==='1'}catch(e){}
+const box=document.createElement('div');box.className='watip';box.hidden=true;box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-labelledby','watipH');
+box.innerHTML='<div class="watipbox"><div class="watipic" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#25D366" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></div><h3 id="watipH">Opening WhatsApp</h3><p>Our WhatsApp number is new, so WhatsApp may ask <b>“Do you trust this business?”</b> That’s a normal safety check. Tap <b>Continue to chat</b>.</p><p class="watipn">Our official number: <b>+44 7463 058242</b><br><span>Vertex Agency · contact@vertexagency.uk</span></p><div class="watipbtns"><button type="button" class="btn sec" data-wt="no">Cancel</button><button type="button" class="btn pri" data-wt="go">Open WhatsApp</button></div></div>';
+document.body.appendChild(box);let pending=null;
+const close=()=>{box.hidden=true;pending=null};
+box.addEventListener('click',e=>{if(e.target===box)close();const b=e.target.closest('[data-wt]');if(!b)return;if(b.dataset.wt==='go'&&pending){try{localStorage.setItem('vxWaTip','1')}catch(_){}seen=true;const u=pending;close();const w=window.open(u,'_blank');if(w){try{w.opener=null}catch(_){}}else location.href=u}else close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!box.hidden)close()});
+document.addEventListener('click',e=>{if(seen)return;const a=e.target.closest('a[href*="wa.me"]');if(!a||e.defaultPrevented)return;e.preventDefault();pending=a.href;box.hidden=false;box.querySelector('[data-wt=go]').focus()});
+})();
