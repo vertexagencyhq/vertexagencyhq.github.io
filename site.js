@@ -329,3 +329,22 @@ else{ok.textContent=selCopy(txt)?'Copied! Now paste it in your phone app.':'Pres
 });
 render();
 })();
+(function(){
+var forms=document.querySelectorAll('form[data-esu]');if(!forms.length)return;
+forms.forEach(function(f){
+f.addEventListener('submit',function(e){
+e.preventDefault();
+var em=f.querySelector('input[name=email]'),fn=f.querySelector('input[name=first_name]'),msg=f.querySelector('.esum'),btn=f.querySelector('button');
+var email=(em.value||'').trim();
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){msg.className='esum err';msg.textContent='Please enter a valid email address.';em.focus();return;}
+btn.disabled=true;msg.className='esum';msg.textContent='Sending...';
+var attrs={email:email};if(fn&&fn.value.trim())attrs.first_name=fn.value.trim();
+fetch('https://a.klaviyo.com/client/subscriptions/?company_id=X5DZV7',{method:'POST',headers:{'Content-Type':'application/json','revision':'2024-10-15'},body:JSON.stringify({data:{type:'subscription',attributes:{custom_source:'Website: '+(f.dataset.src||''),profile:{data:{type:'profile',attributes:attrs}}},relationships:{list:{data:{type:'list',id:'TX3wQm'}}}}})})
+.then(function(r){
+if(r.ok){msg.className='esum';msg.innerHTML='Thanks! Please check your inbox and confirm your email. Meanwhile, here is <a href="blog-store-checklist.html" style="color:#fff">your free checklist</a>.';f.querySelector('.esur').style.display='none';btn.style.display='none';try{if(window.gtag)gtag('event','sign_up',{method:'email',source:f.dataset.src||''});}catch(x){}}
+else{throw new Error(r.status);}
+})
+.catch(function(){btn.disabled=false;msg.className='esum err';msg.textContent='Sorry, something went wrong. Please try again, or message us on WhatsApp.';});
+});
+});
+})();
