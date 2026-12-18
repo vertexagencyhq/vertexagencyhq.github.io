@@ -348,3 +348,9 @@ else{throw new Error(r.status);}
 });
 });
 })();
+(function(){
+var w=document.querySelectorAll('.trustpilot-widget');if(!w.length)return;
+var done=false;
+function load(){if(done)return;done=true;var s=document.createElement('script');s.src='https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js';s.async=true;s.onload=function(){try{w.forEach(function(e){window.Trustpilot&&window.Trustpilot.loadFromElement(e,true);});}catch(x){}};document.head.appendChild(s);}
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){load();io.disconnect();}});},{rootMargin:'400px'});w.forEach(function(e){io.observe(e);});}else{load();}
+})();
