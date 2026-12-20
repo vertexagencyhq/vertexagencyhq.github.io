@@ -358,3 +358,14 @@ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es
 (function(){document.querySelectorAll('.mprof[data-choose]').forEach(function(a){var m=a.parentNode.querySelector('.mch');if(!m)return;a.addEventListener('click',function(e){e.preventDefault();var open=m.hidden;document.querySelectorAll('.mch').forEach(function(x){x.hidden=true});m.hidden=!open;a.setAttribute('aria-expanded',open?'true':'false');if(open){var f=m.querySelector('a');f&&f.focus()}})});document.addEventListener('click',function(e){if(!e.target.closest('.mhas2'))document.querySelectorAll('.mch').forEach(function(x){x.hidden=true})});document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('.mch').forEach(function(x){x.hidden=true})})})();
 /* services filter */
 (function(){var t=document.querySelectorAll('.svt');if(!t.length)return;t.forEach(function(b){b.addEventListener('click',function(){var f=b.getAttribute('data-svf');t.forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on?'true':'false')});document.querySelectorAll('.svc[data-svc]').forEach(function(c){c.hidden=!(f==='all'||c.getAttribute('data-svc')===f)})})})})();
+/* testimonials carousel */
+(function(){var t=document.querySelector('.tstrack');if(!t)return;var c=t.querySelectorAll('.tsc');
+function step(){return c.length>1?c[1].offsetLeft-c[0].offsetLeft:t.clientWidth}
+function idx(){return Math.round(t.scrollLeft/step())}
+function upd(){var i=Math.min(idx(),c.length-1);document.querySelectorAll('.tsds').forEach(function(g){g.querySelectorAll('.tsd').forEach(function(d,k){d.classList.toggle('on',k===i);d.setAttribute('aria-current',k===i?'true':'false')})})}
+document.querySelectorAll('.tsa').forEach(function(b){b.addEventListener('click',function(){var d=+b.getAttribute('data-ts'),max=t.scrollWidth-t.clientWidth;var n=t.scrollLeft+d*step();if(n>max+4)n=0;if(n<-4)n=max;t.scrollTo({left:n})})});
+document.querySelectorAll('.tsds').forEach(function(g){g.querySelectorAll('.tsd').forEach(function(d,k){d.addEventListener('click',function(){t.scrollTo({left:k*step()})})})});
+var r;t.addEventListener('scroll',function(){cancelAnimationFrame(r);r=requestAnimationFrame(upd)},{passive:true});
+t.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){t.scrollBy({left:step()});e.preventDefault()}if(e.key==='ArrowLeft'){t.scrollBy({left:-step()});e.preventDefault()}});
+document.querySelectorAll('.tsm').forEach(function(b){b.addEventListener('click',function(){var q=b.previousElementSibling,o=q.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Show less':'Read full review'})});
+})();
