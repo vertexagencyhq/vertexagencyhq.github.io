@@ -290,7 +290,7 @@ document.body.appendChild(box);let pending=null;
 const close=()=>{box.hidden=true;pending=null};
 box.addEventListener('click',e=>{if(e.target===box)close();const b=e.target.closest('[data-wt]');if(!b)return;if(b.dataset.wt==='go'&&pending){try{localStorage.setItem('vxWaTip','1')}catch(_){}seen=true;const u=pending;close();const w=window.open(u,'_blank');if(w){try{w.opener=null}catch(_){}}else location.href=u}else close()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!box.hidden)close()});
-document.addEventListener('click',e=>{const a=e.target.closest('a[href*="wa.me"]');if(!a||e.defaultPrevented)return;e.preventDefault();pending=a.href;box.hidden=false;box.querySelector('[data-wt=go]').focus()});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href*="wa.me/447463058242"]');if(!a||e.defaultPrevented)return;e.preventDefault();pending=a.href;box.hidden=false;box.querySelector('[data-wt=go]').focus()});
 })();
 (function(){
 var out=document.getElementById('esgOut');if(!out)return;
