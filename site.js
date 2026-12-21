@@ -263,7 +263,7 @@ if(tw)document.getElementById('wbX').addEventListener('click',()=>{tw.classList.
 /* ---- cookie consent + Google Analytics (loads only after Accept) ---- */
 (()=>{const ID=window.VX_GA;if(!ID)return;let st=null;try{st=localStorage.getItem('vxConsent')}catch(e){}
 window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
-let loaded=false;const load=()=>{if(loaded)return;loaded=true;const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.appendChild(s);gtag('js',new Date());gtag('config',ID,{anonymize_ip:true})};
+let loaded=false;const load=()=>{if(loaded)return;loaded=true;const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.appendChild(s);gtag('js',new Date());gtag('config',ID,{anonymize_ip:true});const lo=document.createElement('script');lo.async=true;lo.defer=true;lo.src='https://tools.luckyorange.com/core/lo.js?site-id=862a47dd';document.head.appendChild(lo)};
 const bar=document.createElement('div');bar.className='ckbar';bar.setAttribute('role','dialog');bar.setAttribute('aria-label','Cookie choice');bar.hidden=true;
 bar.innerHTML='<p>We use analytics cookies to see how visitors use our website so we can improve it. They only run if you accept. <a href="privacy-policy.html">Privacy policy</a></p><div class="ckbtns"><button type="button" class="btn sec" data-ck="no">Reject</button><button type="button" class="btn pri" data-ck="yes">Accept</button></div>';
 document.body.appendChild(bar);
