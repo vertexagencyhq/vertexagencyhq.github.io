@@ -382,3 +382,8 @@ document.getElementById('rAddO').textContent='+'+Math.round(o2-o).toLocaleString
 document.getElementById('rYr').textContent='+'+fm(c,add*12);
 document.getElementById('rTxt').textContent='At a '+(Math.round(Math.min(cr+u,100)*100)/100)+'% conversion rate, the same '+Math.round(v).toLocaleString('en-GB')+' visitors would bring about '+Math.round(o2).toLocaleString('en-GB')+' orders a month instead of '+Math.round(o).toLocaleString('en-GB')+'.';}
 f.addEventListener('input',upd);f.addEventListener('change',upd);upd();})();
+/* portfolio pages: once the page is shown, fetch the remaining pictures in the background so they are ready before you scroll */
+(function(){if(!/-portfolio\.html/.test(location.pathname))return;var c=navigator.connection;if(c&&(c.saveData||/2g/.test(c.effectiveType||'')))return;
+function warm(){var l=[].slice.call(document.querySelectorAll('img[loading="lazy"]'));var i=0;(function next(){var b=l.slice(i,i+4);i+=4;if(!b.length)return;b.forEach(function(x){x.loading='eager'});setTimeout(next,250)})()}
+function go(){'requestIdleCallback' in window?requestIdleCallback(warm,{timeout:1500}):setTimeout(warm,800)}
+if(document.readyState==='complete')go();else addEventListener('load',go,{once:true})})();
