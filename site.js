@@ -369,3 +369,16 @@ var r;t.addEventListener('scroll',function(){cancelAnimationFrame(r);r=requestAn
 t.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){t.scrollBy({left:step()});e.preventDefault()}if(e.key==='ArrowLeft'){t.scrollBy({left:-step()});e.preventDefault()}});
 document.querySelectorAll('.tsm').forEach(function(b){b.addEventListener('click',function(){var q=b.previousElementSibling,o=q.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Show less':'Read full review'})});
 })();
+/* revenue calculator */
+(function(){var f=document.getElementById('clcForm');if(!f)return;
+function n(id){var v=parseFloat(document.getElementById(id).value);return isFinite(v)&&v>0?v:0}
+function fm(c,x){return c+Math.round(x).toLocaleString('en-GB')}
+function upd(){var c=document.getElementById('cCur').value,v=n('cVis'),cr=Math.min(n('cCr'),100),a=n('cAov'),u=parseFloat((f.querySelector('input[name=cUp]:checked')||{}).value||0.5);
+var o=v*cr/100,o2=v*Math.min(cr+u,100)/100,r=o*a,r2=o2*a,add=r2-r;
+document.getElementById('rNowO').textContent=Math.round(o).toLocaleString('en-GB')+' orders';
+document.getElementById('rNowR').textContent=fm(c,r);
+document.getElementById('rAddR').textContent='+'+fm(c,add);
+document.getElementById('rAddO').textContent='+'+Math.round(o2-o).toLocaleString('en-GB')+' orders';
+document.getElementById('rYr').textContent='+'+fm(c,add*12);
+document.getElementById('rTxt').textContent='At a '+(Math.round(Math.min(cr+u,100)*100)/100)+'% conversion rate, the same '+Math.round(v).toLocaleString('en-GB')+' visitors would bring about '+Math.round(o2).toLocaleString('en-GB')+' orders a month instead of '+Math.round(o).toLocaleString('en-GB')+'.';}
+f.addEventListener('input',upd);f.addEventListener('change',upd);upd();})();
